@@ -1,0 +1,14 @@
+{{ define "main" }}
+  {{- $cv := eq .Layout "cv" }}
+  <article class="frame page{{ if $cv }} cv{{ end }}">
+    <h1>{{ .Title }}</h1>
+    {{- if $cv }}
+      <p class="cv-head">
+        <span class="sc">{{ site.Params.siteTitle }}</span><br />
+        {{ site.Params.siteSubtitle }}
+        {{- with site.Params.social.email }}<br /><a href="{{ . }}">{{ strings.TrimPrefix "mailto:" . }}</a>{{ end }}
+      </p>
+    {{- end }}
+    <div class="prose hang">{{ .Content }}</div>
+  </article>
+{{ end }}

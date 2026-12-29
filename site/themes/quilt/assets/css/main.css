@@ -1,0 +1,888 @@
+/* Quilt: an improvised patchwork after the quilts of Gee's Bend. */
+
+:root {
+  --muslin: #ebe8e1; /* unbleached cotton, a little grey */
+  --muslin-2: #f6f4ef;
+  --ink: #1d2042;
+  --indigo: #26306b;
+  --brick: #a3402a;
+  --mustard: #dba21c;
+  --denim: #7f98b6;
+  --rose: #d97a8b;
+  --corduroy: #6b4128;
+
+  --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Alegreya", Georgia, serif;
+  --wrap: 90rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--muslin);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--mustard);
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  background: var(--mustard);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 700;
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--wrap));
+  margin-inline: auto;
+}
+
+/* ---------- The strip: one pieced band of uneven widths ---------- */
+
+.strip {
+  height: 14px;
+  background: linear-gradient(
+    90deg,
+    var(--indigo) 0 9%,
+    var(--mustard) 9% 13%,
+    var(--brick) 13% 31%,
+    var(--denim) 31% 38%,
+    var(--rose) 38% 46%,
+    var(--indigo) 46% 49%,
+    var(--mustard) 49% 67%,
+    var(--corduroy) 67% 71%,
+    var(--denim) 71% 84%,
+    var(--brick) 84% 88%,
+    var(--rose) 88% 100%
+  );
+}
+
+/* ---------- Header ---------- */
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1.25rem;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  line-height: 1.1;
+}
+
+.brand-name {
+  font-family: var(--sans);
+  font-weight: 850;
+  font-stretch: 112%;
+  font-size: 1.35rem;
+  letter-spacing: -0.01em;
+}
+
+.brand-sub {
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--brick);
+}
+
+.nav-list {
+  display: flex;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+
+.nav-list a {
+  display: block;
+  padding: 0.45rem 0.8rem;
+  text-decoration: none;
+  border: 2px solid transparent;
+}
+
+.nav-list a:hover {
+  border-bottom-color: var(--brick);
+}
+
+.nav-list a[aria-current="page"] {
+  background: var(--indigo);
+  color: var(--muslin-2);
+  outline: 2px dashed var(--mustard);
+  outline-offset: -6px;
+}
+
+.nav-mobile {
+  display: none;
+  position: relative;
+}
+
+.nav-mobile summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.5rem 0.9rem;
+  font-family: var(--sans);
+  font-weight: 700;
+  background: var(--mustard);
+}
+
+.nav-mobile summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-mobile[open] summary {
+  background: var(--indigo);
+  color: var(--muslin-2);
+}
+
+.nav-mobile nav {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.4rem);
+  z-index: 5;
+  min-width: 14rem;
+  background: var(--muslin-2);
+  border: 3px solid var(--indigo);
+  padding: 0.5rem;
+}
+
+.nav-mobile .nav-list {
+  flex-direction: column;
+}
+
+@media (max-width: 760px) {
+  .nav-desktop {
+    display: none;
+  }
+  .nav-mobile {
+    display: block;
+  }
+}
+
+/* ---------- Home: the quilt ---------- */
+
+.quilt {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: minmax(7rem, auto);
+  width: min(100% - 2 * var(--gutter), 90rem);
+  margin: 0.5rem auto 4rem;
+  border: 10px solid var(--indigo); /* the binding */
+  background: var(--indigo);
+}
+
+.patch {
+  position: relative;
+  margin: 0;
+  padding: clamp(1.25rem, 2.4vw, 2.25rem);
+  min-width: 0;
+}
+
+/* Quilting stitches: a dashed line just inside each patch */
+.patch::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1.5px dashed currentColor;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.p-slogan {
+  grid-column: 1 / 8;
+  grid-row: 1 / 3;
+  background: var(--indigo);
+  color: var(--mustard);
+  display: flex;
+  align-items: flex-end;
+}
+
+.p-slogan h1 {
+  margin: 0;
+  font-family: var(--sans);
+  font-weight: 900;
+  font-stretch: 72%;
+  font-size: clamp(3.4rem, 8.2vw, 8.4rem);
+  line-height: 0.86;
+  letter-spacing: -0.015em;
+  text-transform: none;
+  max-width: 7ch;
+}
+
+.p-photo {
+  grid-column: 8 / 13;
+  grid-row: 1 / 4;
+  padding: 0;
+  background: var(--muslin-2);
+  color: var(--muslin-2);
+}
+
+.p-photo::after {
+  display: none;
+}
+
+.p-photo img {
+  width: 100%;
+  height: 100%;
+  min-height: 22rem;
+  object-fit: cover;
+  object-position: 40% 28%;
+}
+
+/* Housetop: concentric frames, each a different width, slightly off-square */
+.p-housetop {
+  grid-column: 1 / 3;
+  grid-row: 3 / 5;
+  background: var(--brick);
+  color: var(--muslin-2);
+  /* offsets pull each frame a little off true, as hand-cut strips do */
+  box-shadow:
+    inset 0 0 0 14px var(--rose),
+    inset 3px -2px 0 22px var(--brick),
+    inset -4px 3px 0 40px var(--mustard),
+    inset 2px 6px 0 48px var(--denim),
+    inset -6px 2px 0 66px var(--corduroy),
+    inset 4px -5px 0 76px var(--muslin-2),
+    inset -2px 8px 0 92px var(--indigo);
+}
+
+.p-intro {
+  grid-column: 3 / 8;
+  grid-row: 3 / 5;
+  background: var(--muslin-2);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.p-intro .intro {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  line-height: 1.35;
+  max-width: 26ch;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.tags span {
+  padding: 0.3rem 0.7rem;
+  border: 2px solid var(--ink);
+}
+
+.tags span + span {
+  background: var(--rose);
+  border-color: var(--rose);
+}
+
+/* Interests pieced as horizontal strips of uneven height */
+.p-strips {
+  grid-column: 8 / 13;
+  grid-row: 4 / 5;
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-rows: 1.2fr 0.9fr 1.1fr 0.8fr;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-stretch: 90%;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.p-strips::after {
+  display: none;
+}
+
+.p-strips li {
+  display: flex;
+  align-items: center;
+  padding: 0.45rem 1.25rem;
+}
+
+.p-strips li:nth-child(1) {
+  background: var(--denim);
+}
+.p-strips li:nth-child(2) {
+  background: var(--mustard);
+  padding-left: 3.5rem;
+}
+.p-strips li:nth-child(3) {
+  background: var(--rose);
+  padding-left: 1.75rem;
+}
+.p-strips li:nth-child(4) {
+  background: var(--brick);
+  color: var(--muslin-2);
+  padding-left: 5rem;
+}
+
+.p-link {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.p-link h2 {
+  margin: 0;
+  font-family: var(--sans);
+  font-weight: 850;
+  font-stretch: 110%;
+  font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+  line-height: 1;
+}
+
+.p-link p {
+  margin: 0;
+  max-width: 30ch;
+  line-height: 1.4;
+}
+
+a.p-link:hover h2,
+.p-writing h2 a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.12em;
+}
+
+a.p-link:focus-visible {
+  z-index: 2;
+}
+
+.p-about {
+  grid-column: 1 / 5;
+  grid-row: 5 / 7;
+  background: var(--brick);
+  color: var(--muslin-2);
+}
+
+.p-cv {
+  grid-column: 5 / 8;
+  grid-row: 5 / 6;
+  background: var(--mustard);
+  color: var(--ink);
+}
+
+/* Strip-pieced vertical bars, cut by eye */
+.p-bars {
+  grid-column: 5 / 8;
+  grid-row: 6 / 7;
+  color: var(--muslin-2);
+  background: linear-gradient(
+    90deg,
+    var(--indigo) 0 12%,
+    var(--denim) 12% 19%,
+    var(--muslin-2) 19% 23%,
+    var(--indigo) 23% 41%,
+    var(--rose) 41% 47%,
+    var(--corduroy) 47% 62%,
+    var(--denim) 62% 66%,
+    var(--indigo) 66% 83%,
+    var(--mustard) 83% 88%,
+    var(--indigo) 88% 100%
+  );
+}
+
+.p-writing {
+  grid-column: 8 / 13;
+  grid-row: 5 / 7;
+  background: var(--rose);
+  color: var(--ink);
+  justify-content: flex-start;
+}
+
+.p-writing h2 a {
+  text-decoration: none;
+}
+
+.p-writing ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 1.25rem;
+}
+
+.p-writing li a {
+  display: inline-block;
+  padding-block: 0.15rem;
+  font-style: italic;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.p-writing li a:hover {
+  text-decoration-thickness: 2px;
+}
+
+@media (max-width: 1000px) {
+  .quilt {
+    grid-auto-flow: row dense;
+  }
+  .p-slogan {
+    grid-column: 1 / 13;
+    grid-row: auto;
+    min-height: 16rem;
+  }
+  .p-photo {
+    grid-column: 1 / 8;
+    grid-row: auto / span 2;
+  }
+  .p-housetop {
+    grid-column: 8 / 13;
+    grid-row: auto;
+  }
+  .p-strips {
+    grid-column: 8 / 13;
+    grid-row: auto;
+  }
+  .p-intro {
+    grid-column: 1 / 13;
+    grid-row: auto;
+  }
+  .p-about {
+    grid-column: 1 / 7;
+    grid-row: auto / span 2;
+  }
+  .p-cv {
+    grid-column: 7 / 13;
+    grid-row: auto;
+  }
+  .p-bars {
+    grid-column: 7 / 13;
+    grid-row: auto;
+  }
+  .p-writing {
+    grid-column: 1 / 13;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .quilt {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    border-width: 6px;
+  }
+  .p-slogan,
+  .p-photo,
+  .p-intro,
+  .p-strips,
+  .p-writing {
+    grid-column: 1 / -1;
+  }
+  .p-slogan {
+    min-height: 13rem;
+  }
+  .p-slogan h1 {
+    font-size: clamp(3rem, 17vw, 5rem);
+  }
+  .p-photo {
+    grid-row: auto;
+  }
+  .p-photo img {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+  .p-strips li {
+    min-height: 2.6rem;
+  }
+  .p-housetop {
+    grid-column: 1 / 3;
+    min-height: 9rem;
+    box-shadow:
+      inset 0 0 0 8px var(--rose),
+      inset 0 0 0 13px var(--brick),
+      inset 0 0 0 24px var(--mustard),
+      inset 0 0 0 29px var(--denim),
+      inset 0 0 0 40px var(--corduroy),
+      inset 0 0 0 46px var(--muslin-2),
+      inset 0 0 0 56px var(--indigo);
+  }
+  .p-about {
+    grid-column: 3 / -1;
+    grid-row: auto;
+  }
+  .p-cv {
+    grid-column: 1 / 5;
+  }
+  .p-bars {
+    grid-column: 5 / -1;
+  }
+}
+
+/* ---------- Inner pages ---------- */
+
+.page {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem) 5rem;
+  max-width: 44rem;
+}
+
+.about {
+  max-width: 72rem;
+}
+
+.page-title {
+  margin: 0 0 1.75rem;
+  font-family: var(--sans);
+  font-weight: 850;
+  font-stretch: 80%;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  color: var(--indigo);
+}
+
+.prose {
+  max-width: 38rem;
+}
+
+.prose p {
+  margin: 0 0 1.1em;
+}
+
+.prose a {
+  color: var(--brick);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.prose a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.prose h2,
+.prose h3,
+.prose h4 {
+  font-family: var(--sans);
+  line-height: 1.15;
+  color: var(--indigo);
+}
+
+.prose h2 {
+  margin: 2.5rem 0 1rem;
+  font-size: 1.6rem;
+  font-weight: 800;
+  font-stretch: 95%;
+  padding-left: 0.9rem;
+  border-left: 10px solid var(--mustard);
+}
+
+.prose h3 {
+  margin: 2.25rem 0 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 750;
+}
+
+.prose h4 {
+  margin: 1.75rem 0 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--brick);
+}
+
+.prose strong {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.86em;
+  letter-spacing: 0.02em;
+}
+
+/* A short pieced seam stands in for a horizontal rule */
+.prose hr {
+  border: 0;
+  width: 9rem;
+  height: 8px;
+  margin: 2.5rem 0;
+  background: linear-gradient(
+    90deg,
+    var(--brick) 0 30%,
+    var(--mustard) 30% 42%,
+    var(--denim) 42% 78%,
+    var(--rose) 78% 100%
+  );
+}
+
+.prose blockquote {
+  margin: 1.5rem 0;
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  border-left: 4px solid var(--rose);
+  font-style: italic;
+}
+
+/* About */
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem) 5rem;
+}
+
+/* Photo bound like a quilt edge: a wide indigo binding with a stitch line */
+.bound {
+  margin: 0;
+  padding: 14px;
+  background: var(--indigo);
+  position: relative;
+  box-shadow: 14px 14px 0 var(--mustard);
+}
+
+.bound::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1.5px dashed var(--mustard);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 2rem 0 0;
+}
+
+.facts div {
+  padding: 1rem 1.25rem;
+  flex: 1 1 12rem;
+}
+
+.facts div:nth-child(1) {
+  background: var(--denim);
+}
+
+.facts div:nth-child(2) {
+  background: var(--rose);
+}
+
+.facts dt {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.facts dd {
+  margin: 0.2rem 0 0;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+@media (max-width: 760px) {
+  .about {
+    grid-template-columns: 1fr;
+  }
+  .bound {
+    max-width: 24rem;
+    margin-right: 14px;
+  }
+}
+
+/* Writing list */
+
+.stories {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  border-top: 2px solid var(--indigo);
+}
+
+.stories li {
+  border-bottom: 2px solid var(--indigo);
+}
+
+.story {
+  display: grid;
+  gap: 0.2rem;
+  padding: 1.4rem 0 1.5rem 1.75rem;
+  text-decoration: none;
+  position: relative;
+}
+
+/* each story gets its own swatch along the left edge */
+.story::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.4rem;
+  bottom: 1.5rem;
+  width: 10px;
+  background: var(--brick);
+}
+
+.stories li:nth-child(3n + 2) .story::before {
+  background: var(--mustard);
+}
+
+.stories li:nth-child(3n + 3) .story::before {
+  background: var(--denim);
+}
+
+.story-title {
+  font-family: var(--sans);
+  font-weight: 800;
+  font-stretch: 95%;
+  font-size: 1.7rem;
+  line-height: 1.1;
+  color: var(--indigo);
+}
+
+.story:hover .story-title {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.15em;
+}
+
+.story-meta {
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--brick);
+}
+
+.story-excerpt {
+  margin-top: 0.35rem;
+}
+
+/* Story page */
+
+.story-page .page-title {
+  margin-bottom: 0.5rem;
+}
+
+.story-page > .story-meta {
+  margin: 0 0 2.5rem;
+}
+
+.back {
+  margin: 3rem 0 0;
+  font-family: var(--sans);
+  font-weight: 700;
+}
+
+.back a {
+  display: inline-block;
+  padding: 0.6rem 1rem;
+  background: var(--mustard);
+  text-decoration: none;
+}
+
+.back a:hover {
+  background: var(--indigo);
+  color: var(--muslin-2);
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  background: var(--indigo);
+  color: var(--muslin-2);
+  border-top: 14px solid var(--rose);
+  box-shadow: inset 0 6px 0 var(--mustard);
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 2rem;
+  padding-block: 2rem;
+  font-size: 1rem;
+}
+
+.foot p {
+  margin: 0;
+}
+
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.social a {
+  text-decoration-color: var(--mustard);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--mustard);
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

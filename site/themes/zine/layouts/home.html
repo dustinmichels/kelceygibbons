@@ -1,0 +1,26 @@
+{{ define "main" }}
+  <section class="wrap cover">
+    <div class="cover-text">
+      <h1 class="slogan riso-type" data-text="{{ site.Params.homeSlogan }}">{{ site.Params.homeSlogan }}</h1>
+      <p class="intro slip">{{ site.Params.homeText }}</p>
+      <ul class="stamps">
+        {{- with site.Params.homeTag1 }}<li>{{ . }}</li>{{ end }}
+        {{- with site.Params.homeTag2 }}<li>{{ . }}</li>{{ end }}
+      </ul>
+      <p class="actions">
+        {{- with site.GetPage "/about" }}<a class="cutout" href="{{ .RelPermalink }}">About my research</a>{{ end }}
+        {{- with site.GetPage "/writing" }}<a class="cutout cutout-pink" href="{{ .RelPermalink }}">Read my stories</a>{{ end }}
+      </p>
+    </div>
+    {{- with resources.GetMatch site.Params.homeImg }}
+      {{- with .Fill "1100x1200 webp q80 Center" }}
+        {{ partial "riso-photo.html" (dict "img" . "alt" "Kelcey Gibbons speaking at a podium" "class" "cover-photo") }}
+      {{- end }}
+    {{- end }}
+  </section>
+  {{- with site.Params.homeTicker }}
+    <ul class="strips wrap" aria-label="Interests">
+      {{- range . }}<li>{{ . }}</li>{{ end }}
+    </ul>
+  {{- end }}
+{{ end }}

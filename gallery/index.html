@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Website looks for Kelcey</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        font: 15px/1.4 system-ui, sans-serif;
+        color: #222;
+        background: #e9e9ec;
+      }
+      header {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 0.6rem 1.5rem;
+        align-items: center;
+        padding: 0.8rem 1.25rem;
+        background: #fff;
+        border-bottom: 1px solid #d4d4d8;
+      }
+      h1 {
+        margin: 0;
+        font-size: 1rem;
+      }
+      .themes {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      button,
+      .open {
+        font: inherit;
+        padding: 0.4rem 0.85rem;
+        border: 1px solid #c4c4cc;
+        border-radius: 999px;
+        background: #fff;
+        color: inherit;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      button:hover,
+      .open:hover {
+        border-color: #666;
+      }
+      button[aria-pressed="true"] {
+        background: #222;
+        border-color: #222;
+        color: #fff;
+      }
+      :focus-visible {
+        outline: 2px solid #2563eb;
+        outline-offset: 2px;
+      }
+      .tools {
+        display: flex;
+        gap: 0.4rem;
+      }
+      #description {
+        grid-column: 1 / -1;
+        margin: 0;
+        color: #555;
+      }
+      .stage {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        padding: 0;
+        min-height: 0;
+      }
+      iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: #fff;
+      }
+      .phone .stage {
+        padding: 1.25rem;
+      }
+      .phone iframe {
+        width: 390px;
+        max-height: 844px;
+        border-radius: 28px;
+        box-shadow: 0 0 0 10px #222;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Pick a look for your website <small>(← → to flip through)</small></h1>
+      <div class="tools">
+        <button id="device" type="button" aria-pressed="false">Phone size</button>
+        <a class="open" id="open" target="_blank" rel="noopener">Open full page</a>
+      </div>
+      <ul class="themes" id="themes"></ul>
+      <p id="description"></p>
+    </header>
+    <div class="stage">
+      <iframe id="preview" title="Website preview"></iframe>
+    </div>
+
+    <script>
+      const list = document.getElementById("themes");
+      const preview = document.getElementById("preview");
+      const description = document.getElementById("description");
+      const open = document.getElementById("open");
+      const device = document.getElementById("device");
+
+      fetch("themes.json")
+        .then((r) => r.json())
+        .then((themes) => {
+          const buttons = themes.map((theme) => {
+            const li = document.createElement("li");
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = theme.name;
+            button.onclick = () => (location.hash = theme.id);
+            li.append(button);
+            list.append(li);
+            return button;
+          });
+
+          const show = () => {
+            const i = Math.max(0, themes.findIndex((t) => t.id === location.hash.slice(1)));
+            const theme = themes[i];
+            buttons.forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
+            description.textContent = theme.description;
+            open.href = theme.id + "/";
+            preview.src = theme.id + "/";
+            document.title = theme.name + " | Website looks for Kelcey";
+          };
+
+          addEventListener("hashchange", show);
+          addEventListener("keydown", (e) => {
+            if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+            const i = Math.max(0, themes.findIndex((t) => t.id === location.hash.slice(1)));
+            const step = e.key === "ArrowRight" ? 1 : -1;
+            location.hash = themes[(i + step + themes.length) % themes.length].id;
+          });
+          show();
+        });
+
+      device.onclick = () => {
+        const phone = document.body.classList.toggle("phone");
+        device.setAttribute("aria-pressed", String(phone));
+      };
+    </script>
+  </body>
+</html>

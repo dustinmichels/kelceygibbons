@@ -1,0 +1,19 @@
+{{ define "main" }}
+  <section class="register-wrap">
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{- with .Content }}<div class="prose prose-blue">{{ . }}</div>{{ end }}
+    <ul class="register">
+      <li class="register-head" aria-hidden="true">
+        <span>Title</span><span>Kind</span><span>Dated</span>
+      </li>
+      {{- range .Pages }}
+        <li class="register-row">
+          <a class="register-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+          <span class="register-kind">{{ .Params.category }}</span>
+          <time class="register-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time>
+          <p class="register-excerpt">{{ .Params.excerpt | default .Summary }}</p>
+        </li>
+      {{- end }}
+    </ul>
+  </section>
+{{ end }}

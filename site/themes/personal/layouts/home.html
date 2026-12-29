@@ -26,12 +26,12 @@
         </p>
         <div class="flex gap-4">
           <a
-            href="/about"
+            href="{{ (site.GetPage "/about").RelPermalink }}"
             class="btn-offset px-8 py-3 font-mono uppercase font-bold text-sm inline-block text-[var(--blue-slate)] hover:text-[var(--blue-slate)]">
             Research
           </a>
           <a
-            href="/writing"
+            href="{{ (site.GetPage "/writing").RelPermalink }}"
             class="btn-offset px-8 py-3 font-mono uppercase font-bold text-sm bg-[var(--burnt-peach)] text-white inline-block hover:text-white">
             Stories
           </a>

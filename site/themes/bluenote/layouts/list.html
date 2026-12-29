@@ -1,0 +1,11 @@
+{{ define "main" }}
+  <section>
+    <header class="slab">
+      <h1 class="mega">{{ .Title }}</h1>
+    </header>
+    <div class="page-body">
+      {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+      {{ partial "tracklist.html" .Pages }}
+    </div>
+  </section>
+{{ end }}

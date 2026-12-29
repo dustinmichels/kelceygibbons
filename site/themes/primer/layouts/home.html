@@ -1,0 +1,37 @@
+{{ define "main" }}
+  <section class="wrap spread">
+    <div class="leaf leaf-title">
+      <h1 class="title">{{ site.Params.homeSlogan }}</h1>
+      <div class="ornament" aria-hidden="true"></div>
+      <p class="epigraph">{{ site.Params.homeText }}</p>
+      <p class="byline">
+        <span class="author">{{ site.Params.siteTitle }}</span>
+        {{- with site.Params.homeTag1 }}<span>{{ . }}</span>{{ end }}
+        {{- with site.Params.homeTag2 }}<span>{{ . }}</span>{{ end }}
+      </p>
+      <ul class="turn">
+        {{- with site.GetPage "/about" }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+        {{- with site.GetPage "/writing" }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+      </ul>
+      {{- with resources.Get "svg/schoolhouse.svg" }}<div class="device">{{ .Content | safeHTML }}</div>{{ end }}
+      <p class="imprint">{{ site.Params.siteSubtitle }}</p>
+    </div>
+
+    <figure class="leaf leaf-plate">
+      <div class="plate">
+        <div class="duo">
+          {{- with resources.GetMatch site.Params.homeImg }}
+            {{- with .Resize "1400x webp q80" }}
+              <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Kelcey Gibbons speaking at a podium" />
+            {{- end }}
+          {{- end }}
+        </div>
+      </div>
+      {{- with site.Params.homeTicker }}
+        <figcaption>
+          <ul class="subjects">{{ range . }}<li>{{ . }}</li> {{ end }}</ul>
+        </figcaption>
+      {{- end }}
+    </figure>
+  </section>
+{{ end }}

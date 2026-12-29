@@ -1,0 +1,9 @@
+{{ define "main" }}
+  <article class="wrap chapter{{ with .Layout }} is-{{ . }}{{ end }}">
+    <header class="opener">
+      <h1 class="chapter-title">{{ .Title }}</h1>
+      <div class="ornament" aria-hidden="true"></div>
+    </header>
+    <div class="prose">{{ .Content }}</div>
+  </article>
+{{ end }}

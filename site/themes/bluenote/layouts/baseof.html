@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+  <head>
+    {{ partial "head.html" . }}
+  </head>
+  {{- /* one saturated hue per section of the site, like a run of record sleeves */}}
+  {{- $hue := "blue" }}
+  {{- if eq .Section "writing" }}{{ $hue = "pink" }}
+  {{- else if eq .Layout "about" }}{{ $hue = "orange" }}
+  {{- else if eq .Layout "cv" }}{{ $hue = "teal" }}
+  {{- end }}
+  <body class="hue-{{ $hue }}">
+    <a class="skip" href="#main">Skip to content</a>
+    {{ partial "header.html" . }}
+    <main id="main">
+      {{ block "main" . }}{{ end }}
+    </main>
+    {{ partial "footer.html" . }}
+  </body>
+</html>

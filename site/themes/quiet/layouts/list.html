@@ -1,0 +1,14 @@
+{{ define "main" }}
+  <section class="frame list">
+    <h1>{{ .Title }}</h1>
+    {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+    {{- range .Pages }}
+      <p class="aside"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2006" }}</time></p>
+      <div class="entry">
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        {{- with .Params.category }}<p class="category">{{ . }}</p>{{ end }}
+        <p>{{ .Params.excerpt | default .Summary }}</p>
+      </div>
+    {{- end }}
+  </section>
+{{ end }}

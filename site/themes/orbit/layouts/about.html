@@ -1,0 +1,25 @@
+{{ define "main" }}
+  <section class="wrap about">
+    {{- with .Params.feature_image }}
+      {{- with resources.Get . }}
+        {{- with .Resize "900x webp q80" }}
+          <figure class="arch">
+            <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Kelcey Gibbons playing the accordion" />
+          </figure>
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    <div>
+      <h1 class="page-title">{{ .Title }}</h1>
+      <div class="prose">{{ .Content }}</div>
+      <dl class="facts">
+        {{- with .Params.block_one_title }}
+          <div><dt>{{ . }}</dt><dd>{{ $.Params.block_one_content }}</dd></div>
+        {{- end }}
+        {{- with .Params.block_two_title }}
+          <div><dt>{{ . }}</dt><dd>{{ $.Params.block_two_content }}</dd></div>
+        {{- end }}
+      </dl>
+    </div>
+  </section>
+{{ end }}

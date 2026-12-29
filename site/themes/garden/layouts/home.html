@@ -1,0 +1,40 @@
+{{ define "main" }}
+  <div class="wrap vine vine-home">
+    <section class="hero">
+      <div class="hero-text">
+        <h1 class="slogan">
+          {{- range split site.Params.homeSlogan " " }}<span class="node">{{ . }}</span> {{ end -}}
+        </h1>
+        <p class="hero-intro">{{ site.Params.homeText }}</p>
+        <div class="actions">
+          <a class="button button-primary" href="{{ (site.GetPage "/about").RelPermalink }}">About my research</a>
+          <a class="button" href="{{ (site.GetPage "/writing").RelPermalink }}">Read my stories</a>
+        </div>
+      </div>
+      <figure class="plate plate-hero">
+        <div class="plate-mat">
+          {{- with resources.GetMatch site.Params.homeImg }}
+            {{- with .Fill "880x1100 Center webp q80" }}
+              <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Kelcey Gibbons speaking at a podium" />
+            {{- end }}
+          {{- end }}
+        </div>
+        <figcaption>
+          {{- with site.Params.homeTag1 }}<span>{{ . }}</span>{{ end }}
+          {{- with site.Params.homeTag2 }}<span>{{ . }}</span>{{ end }}
+        </figcaption>
+      </figure>
+    </section>
+
+    {{- with site.Params.homeTicker }}
+      <ul class="specimens">
+        {{- range $i, $t := . }}
+          <li class="specimen">
+            {{ partial "specimen.html" $i }}
+            <span class="specimen-name">{{ $t }}</span>
+          </li>
+        {{- end }}
+      </ul>
+    {{- end }}
+  </div>
+{{ end }}

@@ -1,0 +1,8 @@
+{{ define "main" }}
+  <article class="wrap page page-{{ .Layout | default "doc" }}">
+    <div class="folder">
+      <h1 class="tab">{{ .Title }}</h1>
+      <div class="sheet prose">{{ .Content }}</div>
+    </div>
+  </article>
+{{ end }}

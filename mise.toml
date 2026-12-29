@@ -1,0 +1,13 @@
+[tasks.dev]
+description = "Run the Hugo dev server"
+dir = "{{config_root}}/site"
+run = "hugo server"
+
+[tasks."gallery:build"]
+description = "Build every theme into gallery/dist"
+run = "bash gallery/build.sh"
+
+[tasks.gallery]
+description = "Build and serve the theme gallery at http://localhost:8080/"
+depends = ["gallery:build"]
+run = "python3 -m http.server 8080 --directory gallery/dist"

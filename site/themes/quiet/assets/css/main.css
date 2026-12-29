@@ -1,0 +1,597 @@
+/*
+  Quiet: one serif family (Source Serif 4, optical sizes 8–60),
+  a hanging margin column for everything that is not running text,
+  sizes taken from the classic scale 14 · 18 · 21 · 24 · 36 · 60.
+*/
+
+:root {
+  --paper: #fcfcfb;
+  --ink: #23263a;      /* the navy of her shirt, not a tinted black */
+  --muted: #5e6072;
+  --accent: #9a4470;   /* her glasses' pink, desaturated and darkened for contrast */
+  --accent-wash: #f3e3ea;
+  --rule: #e2e2e6;
+
+  --s-note: 0.875rem;  /* 14 */
+  --s-body: 1.125rem;  /* 18 */
+  --s-h2: 1.3125rem;   /* 21 */
+  --s-sub: 1.5rem;     /* 24 */
+  --s-h1: 2.25rem;     /* 36 */
+  --s-display: 3.75rem;/* 60 */
+
+  --lead: 1.6875rem;   /* 27px: one line of body text */
+  --margin: 10rem;
+  --gap: 2.5rem;
+  --measure: 34rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Source Serif 4", "Source Serif Pro", Georgia, serif;
+  font-size: var(--s-body);
+  line-height: 1.5;
+  font-optical-sizing: auto;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  hanging-punctuation: first;
+}
+
+::selection {
+  background: var(--accent-wash);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--ink);
+  color: var(--paper);
+  z-index: 10;
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+/* ---------- The frame: a margin column and a text column ---------- */
+
+.frame {
+  display: grid;
+  grid-template-columns: var(--margin) minmax(0, var(--measure));
+  column-gap: var(--gap);
+  align-items: baseline;
+  max-width: calc(var(--margin) + var(--gap) + var(--measure) + 3rem);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.frame > *,
+.hang > *,
+.facts > * {
+  grid-column: 2;
+}
+
+.frame > .aside,
+.frame > .brand,
+.hang > h2,
+.facts > .aside {
+  grid-column: 1;
+}
+
+/* margin notes: small, right-aligned against the text column */
+.aside {
+  font-size: var(--s-note);
+  line-height: 1.4;
+  color: var(--muted);
+  text-align: right;
+}
+
+h2.aside,
+dt.aside {
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* ---------- Header and footer ---------- */
+
+.site-header {
+  padding-block: calc(var(--lead) * 1.5) calc(var(--lead) * 3);
+}
+
+.brand {
+  justify-self: end;
+  color: var(--ink);
+  text-decoration: none;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.04em;
+  font-size: var(--s-body);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
+  row-gap: 0.25rem;
+}
+
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.nav a:hover {
+  color: var(--ink);
+}
+
+.nav a[aria-current="page"] {
+  color: var(--accent);
+  text-decoration-line: underline;
+  text-decoration-color: currentColor;
+}
+
+.site-footer {
+  margin-top: calc(var(--lead) * 4);
+  padding-block: var(--lead) calc(var(--lead) * 2);
+  font-size: var(--s-note);
+  color: var(--muted);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+  row-gap: 0.25rem;
+}
+
+.links a {
+  color: var(--muted);
+}
+
+.links a:hover {
+  color: var(--accent);
+}
+
+/* ---------- Headings and running text ---------- */
+
+h1 {
+  font-size: var(--s-h1);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+  margin-bottom: var(--lead);
+}
+
+.prose > * + * {
+  margin-top: calc(var(--lead) * 0.5);
+}
+
+.prose p + p {
+  margin-top: 0;
+  text-indent: 1.5em;
+}
+
+.prose h2 {
+  font-size: var(--s-h2);
+  font-weight: 600;
+  line-height: 1.3;
+  margin-top: calc(var(--lead) * 2);
+  margin-bottom: calc(var(--lead) * 0.5);
+}
+
+.prose h3 {
+  font-size: var(--s-body);
+  font-weight: 600;
+  margin-top: calc(var(--lead) * 1.5);
+}
+
+.prose h4 {
+  font-size: var(--s-body);
+  font-weight: 400;
+  font-style: italic;
+  margin-top: var(--lead);
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose blockquote {
+  margin: var(--lead) 0 var(--lead) 1.5em;
+  font-style: italic;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.5em;
+}
+
+.prose ul {
+  list-style: disc;
+}
+
+/* a section break: space and an asterism, never a rule */
+.prose hr {
+  border: 0;
+  margin: calc(var(--lead) * 1.5) 0;
+  height: var(--lead);
+  text-align: center;
+  color: var(--muted);
+}
+
+.prose hr::after {
+  content: "*\2003*\2003*";
+}
+
+/* ---------- Home ---------- */
+
+.portrait {
+  align-self: start;
+  justify-self: end;
+  width: 100%;
+  max-width: 8.5rem;
+}
+
+.portrait img {
+  width: 100%;
+}
+
+.portrait figcaption {
+  margin-top: 0.75rem;
+  font-style: italic;
+  text-align: right;
+}
+
+.portrait figcaption span {
+  display: block;
+}
+
+.display {
+  font-size: var(--s-display);
+  line-height: 1;
+  letter-spacing: -0.015em;
+  margin-bottom: calc(var(--lead) * 0.5);
+}
+
+.subtitle {
+  font-size: var(--s-sub);
+  font-style: italic;
+  line-height: 1.3;
+  color: var(--muted);
+  margin-bottom: calc(var(--lead) * 1.5);
+}
+
+.lede {
+  font-size: var(--s-h2);
+  line-height: 1.45;
+  max-width: 30em;
+}
+
+.motto {
+  margin-top: var(--lead);
+  font-style: italic;
+  color: var(--accent);
+}
+
+.intro {
+  margin-bottom: calc(var(--lead) * 2);
+}
+
+.home > h2.aside,
+.home > .entries,
+.home > .runin,
+.home > h2.aside + p {
+  margin-bottom: calc(var(--lead) * 1.5);
+}
+
+.home h2.aside a {
+  color: inherit;
+}
+
+/* interests read as a sentence, not a tag cloud */
+.runin li {
+  display: inline;
+}
+
+.runin li + li::before {
+  content: "; ";
+}
+
+.runin li:last-child::after {
+  content: ".";
+}
+
+/* ---------- About ---------- */
+
+.about .portrait {
+  max-width: 10rem;
+}
+
+.facts {
+  display: contents;
+}
+
+.facts dt {
+  margin-top: var(--lead);
+}
+
+.facts dd {
+  margin-top: var(--lead);
+}
+
+.about > div {
+  margin-bottom: var(--lead);
+}
+
+/* ---------- CV ---------- */
+
+.hang {
+  display: contents;
+}
+
+.cv-head {
+  margin-bottom: calc(var(--lead) * 2);
+  color: var(--muted);
+}
+
+.sc {
+  font-variant-caps: small-caps;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.hang > h2 {
+  margin-top: 0;
+  font-size: var(--s-note);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--muted);
+  text-align: right;
+}
+
+/* bibliographic entries: hanging indent, a half-line between */
+.cv .hang > p {
+  margin: 0 0 calc(var(--lead) * 0.5);
+  padding-left: 1.5em;
+  text-indent: -1.5em;
+  hanging-punctuation: none;
+}
+
+/* a list of citations reads as text; the accent stays in the underline */
+.cv .hang a {
+  color: inherit;
+}
+
+.cv .hang a:hover {
+  color: var(--accent);
+}
+
+.cv .hang > h2 ~ h2,
+.cv .hang > h2 ~ h2 + p {
+  margin-top: calc(var(--lead) * 1.5);
+}
+
+/* ---------- Writing list ---------- */
+
+.list > h1 {
+  margin-bottom: calc(var(--lead) * 2);
+}
+
+.list > .aside {
+  font-variant-numeric: oldstyle-nums;
+}
+
+.entry {
+  margin-bottom: calc(var(--lead) * 1.5);
+}
+
+.entry h2 {
+  font-size: var(--s-h2);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.entry h2 a {
+  color: var(--ink);
+  text-decoration-color: var(--rule);
+}
+
+.entry h2 a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.category {
+  font-style: italic;
+  color: var(--muted);
+  font-size: var(--s-note);
+  margin-bottom: 0.35rem;
+}
+
+/* ---------- Story ---------- */
+
+.story > h1 {
+  grid-row: 1;
+}
+
+.story-meta {
+  grid-row: 1;
+}
+
+.story .prose h2 {
+  font-size: var(--s-sub);
+  font-weight: 400;
+  margin-top: 0;
+}
+
+.story .prose h2 + h3 {
+  margin-top: 0;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* capitals in the transcript are set as letterspaced small capitals */
+.story .prose strong,
+.story .prose h3 {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.story .prose h2 + h3 {
+  font-variant-caps: normal;
+  letter-spacing: 0;
+}
+
+/* a speaker's turn in a transcript starts flush, after a half-line */
+.story .prose p:has(> strong:first-child) {
+  text-indent: 0;
+  margin-top: calc(var(--lead) * 0.5);
+}
+
+.story .prose em {
+  color: var(--muted);
+}
+
+.back {
+  margin-top: calc(var(--lead) * 2);
+}
+
+/* ---------- Narrow screens: the margin folds into the text ---------- */
+
+@media (max-width: 44rem) {
+  .frame {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .frame > *,
+  .frame > .aside,
+  .hang > *,
+  .hang > h2,
+  .facts > *,
+  .facts > .aside {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .aside,
+  .hang > h2,
+  .portrait figcaption {
+    text-align: left;
+  }
+
+  .portrait figcaption {
+    margin-top: 0;
+  }
+
+  .site-header {
+    padding-block: var(--lead) calc(var(--lead) * 2);
+    row-gap: 0.5rem;
+  }
+
+  .brand {
+    justify-self: start;
+  }
+
+  .nav {
+    font-size: 1rem;
+    column-gap: 1rem;
+  }
+
+  .portrait,
+  .about .portrait {
+    justify-self: start;
+    display: grid;
+    grid-template-columns: 7.5rem auto;
+    align-items: end;
+    column-gap: 1rem;
+    max-width: none;
+    margin-bottom: var(--lead);
+  }
+
+  .display {
+    font-size: clamp(2.25rem, 11vw, var(--s-display));
+  }
+
+  .home > h2.aside,
+  .hang > h2,
+  .facts dt,
+  .list > .aside {
+    margin-bottom: 0.25rem;
+  }
+
+  .facts dd {
+    margin-top: 0;
+  }
+
+  .home > .aside + * {
+    margin-top: 0;
+  }
+
+  .story-meta {
+    margin-bottom: var(--lead);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

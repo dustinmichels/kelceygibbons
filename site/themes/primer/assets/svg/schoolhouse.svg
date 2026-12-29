@@ -1,0 +1,25 @@
+<svg class="cut" viewBox="0 0 420 196" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <g class="red">
+    <circle cx="352" cy="40" r="14" />
+    <path d="M371 40h7M333 40h-7M352 21v-7M365.4 26.6l5-5M338.6 26.6l-5-5M365.4 53.4l5 5M338.6 53.4l-5 5M352 59v7" />
+  </g>
+  <rect class="paper" x="290" y="26" width="14" height="30" />
+  <path class="paper" d="M44 88 92 44h236l48 44z" />
+  <path stroke-width="1.2" d="M81 54h258M70 64h280M59 74h302" />
+  <rect class="paper" x="56" y="86" width="308" height="86" />
+  <g stroke-width="1.5">
+    <path d="M70 102h22v48H70zM98 102h22v48H98zM126 102h22v48h-22zM154 102h22v48h-22zM244 102h22v48h-22zM272 102h22v48h-22zM300 102h22v48h-22zM328 102h22v48h-22z" />
+    <path stroke-width="1" d="M81 102v48M109 102v48M137 102v48M165 102v48M255 102v48M283 102v48M311 102v48M339 102v48M70 118h106M70 134h106M244 118h106M244 134h106" />
+  </g>
+  <path class="paper" d="M184 98h52v74h-52z" />
+  <path class="paper" d="M176 100 210 66l34 34z" />
+  <circle cx="210" cy="87" r="5" stroke-width="1.5" />
+  <rect class="red fill" x="198" y="122" width="24" height="50" />
+  <path d="M192 172v-4h36v4" stroke-width="1.5" />
+  <path d="M24 172V58" />
+  <path class="red fill" d="m25 60 28 8-28 8z" />
+  <path d="M396 172v-26" />
+  <path class="paper" d="M382 148c-10 0-12-14-3-17-2-10 10-16 17-9 7-7 19-1 17 9 9 3 7 17-3 17z" />
+  <path stroke-width="2.5" d="M8 172h404" />
+  <path stroke-width="1.2" d="M20 180h30M70 186h40M140 180h24M200 186h50M280 180h30M330 186h44M100 192h28M240 192h36" />
+</svg>

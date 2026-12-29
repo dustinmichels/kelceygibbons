@@ -1,0 +1,17 @@
+<footer class="site-footer">
+  <div class="wrap colophon">
+    <div class="oxford oxford-flip" aria-hidden="true"></div>
+    {{- with resources.Get "svg/schoolhouse.svg" }}<div class="device device-small">{{ .Content | safeHTML }}</div>{{ end }}
+    <p class="imprint">{{ site.Params.siteTitle }}<br />{{ site.Params.siteSubtitle }}</p>
+    {{- with site.Params.social }}
+      <ul class="social">
+        {{- with .twitter }}<li><a href="{{ . }}" rel="noopener">X</a></li>{{ end }}
+        {{- with .linkedin }}<li><a href="{{ . }}" rel="noopener">LinkedIn</a></li>{{ end }}
+        {{- with .googleScholar }}<li><a href="{{ . }}" rel="noopener">Google Scholar</a></li>{{ end }}
+        {{- with .mitProfile }}<li><a href="{{ . }}" rel="noopener">MIT profile</a></li>{{ end }}
+        {{- with .email }}<li><a href="{{ . }}">Email</a></li>{{ end }}
+      </ul>
+    {{- end }}
+    <p class="copy">© {{ now.Year }} {{ site.Params.siteTitle }}</p>
+  </div>
+</footer>

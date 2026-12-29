@@ -1,0 +1,36 @@
+{{ define "main" }}
+  <section class="wrap listing">
+    {{- $pages := .Pages.ByDate }}
+    <header class="box-end">
+      <div class="box-label">
+        <h1>{{ .Title }}</h1>
+        <dl class="facts">
+          <div><dt>Extent</dt><dd>{{ len $pages }} {{ cond (eq (len $pages) 1) "folder" "folders" }}</dd></div>
+          {{- with $pages }}
+            {{- $a := (index . 0).Date.Year }}{{ $b := (index . (sub (len .) 1)).Date.Year }}
+            <div><dt>Dates</dt><dd>{{ $a }}{{ if ne $a $b }}–{{ $b }}{{ end }}</dd></div>
+          {{- end }}
+        </dl>
+      </div>
+      <span class="thumb-hole" aria-hidden="true"></span>
+    </header>
+    {{- with .Content }}<div class="sheet prose">{{ . }}</div>{{ end }}
+    <ul class="folders">
+      {{- range .Pages }}
+        <li>
+          <a class="folder-link" href="{{ .RelPermalink }}">
+            <span class="tab">{{ .Title }}</span>
+            <span class="folder-body">
+              <span class="folder-meta">
+                <span class="call">{{ upper (substr .Title 0 3) }} {{ .Date.Format "2006.01" }}</span>
+                {{- with .Params.category }}<span class="cat">{{ . }}</span>{{ end }}
+              </span>
+              <time class="stamp" datetime="{{ .Date.Format "2006-01-02" }}">{{ upper (.Date.Format "Jan 2006") }}</time>
+              <span class="excerpt">{{ .Params.excerpt | default .Summary }}</span>
+            </span>
+          </a>
+        </li>
+      {{- end }}
+    </ul>
+  </section>
+{{ end }}

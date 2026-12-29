@@ -1,0 +1,11 @@
+{{ define "main" }}
+  <article class="frame story">
+    <h1>{{ .Title }}</h1>
+    <p class="aside story-meta">
+      {{- with .Params.category }}<i>{{ . }}</i><br />{{ end -}}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2006" }}</time>
+    </p>
+    <div class="prose">{{ .Content }}</div>
+    <p class="back"><a href="{{ .Parent.RelPermalink }}">All {{ lower .Parent.Title }}</a></p>
+  </article>
+{{ end }}

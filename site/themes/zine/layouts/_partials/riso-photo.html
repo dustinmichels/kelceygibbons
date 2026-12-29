@@ -1,0 +1,10 @@
+{{- /* Two-plate riso print of one image: a blue halftone plate over a flat pink plate, multiplied onto the paper. Context: dict "img" "alt" "class" */}}
+<figure class="riso-photo {{ .class }}">
+  <div class="plates">
+    <span class="plate plate-pink" aria-hidden="true"><span class="tone"><img src="{{ .img.RelPermalink }}" width="{{ .img.Width }}" height="{{ .img.Height }}" alt="" /></span></span>
+    <span class="plate plate-blue"><span class="screen"><img src="{{ .img.RelPermalink }}" width="{{ .img.Width }}" height="{{ .img.Height }}" alt="{{ .alt }}" /></span></span>
+  </div>
+  <span class="tape tape-a" aria-hidden="true"></span>
+  <span class="tape tape-b" aria-hidden="true"></span>
+  {{- with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

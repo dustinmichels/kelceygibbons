@@ -1,0 +1,33 @@
+{{ define "main" }}
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1 class="slogan">{{ site.Params.homeSlogan }}</h1>
+        <p class="hero-intro">{{ site.Params.homeText }}</p>
+        <ul class="tags">
+          {{- with site.Params.homeTag1 }}<li>{{ . }}</li>{{ end }}
+          {{- with site.Params.homeTag2 }}<li>{{ . }}</li>{{ end }}
+        </ul>
+        <div class="actions">
+          {{- with site.GetPage "/about" }}<a class="button" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+          {{- with site.GetPage "/writing" }}<a class="button button-ghost" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+        </div>
+      </div>
+      <figure class="tv-zone">
+        <div class="sunburst" aria-hidden="true"></div>
+        <div class="tv">
+          {{- with resources.GetMatch site.Params.homeImg }}
+            {{- with (.Crop "1900x1425 TopLeft").Resize "1200x webp q80" }}
+              <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Kelcey Gibbons speaking at a podium" />
+            {{- end }}
+          {{- end }}
+        </div>
+      </figure>
+    </div>
+  </section>
+  {{- with site.Params.homeTicker }}
+    <ul class="ticker">
+      {{- range . }}<li>{{ . }}</li>{{ end }}
+    </ul>
+  {{- end }}
+{{ end }}

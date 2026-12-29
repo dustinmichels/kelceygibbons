@@ -1,0 +1,59 @@
+{{ define "main" }}
+  {{- $about := site.GetPage "/about" }}
+  {{- $cv := site.GetPage "/cv" }}
+  {{- $writing := site.GetPage "/writing" }}
+  <div class="quilt">
+    <section class="patch p-slogan">
+      <h1>{{ site.Params.homeSlogan }}</h1>
+    </section>
+
+    <figure class="patch p-photo">
+      {{- with resources.GetMatch site.Params.homeImg }}
+        {{- with .Resize "1200x webp q80" }}
+          <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Kelcey Gibbons speaking at a podium" />
+        {{- end }}
+      {{- end }}
+    </figure>
+
+    <div class="patch p-housetop" aria-hidden="true"></div>
+
+    <section class="patch p-intro">
+      <p class="intro">{{ site.Params.homeText }}</p>
+      <p class="tags">
+        {{- with site.Params.homeTag1 }}<span>{{ . }}</span>{{ end }}
+        {{- with site.Params.homeTag2 }}<span>{{ . }}</span>{{ end }}
+      </p>
+    </section>
+
+    <ul class="patch p-strips" aria-label="Interests">
+      {{- range site.Params.homeTicker }}<li>{{ . }}</li>{{ end }}
+    </ul>
+
+    {{- with $about }}
+      <a class="patch p-link p-about" href="{{ .RelPermalink }}">
+        <h2>About</h2>
+        <p>The research: African American education, professionalization, and the history of technology.</p>
+      </a>
+    {{- end }}
+
+    {{- with $cv }}
+      <a class="patch p-link p-cv" href="{{ .RelPermalink }}">
+        <h2>CV</h2>
+        <p>Publications and talks.</p>
+      </a>
+    {{- end }}
+
+    <div class="patch p-bars" aria-hidden="true"></div>
+
+    {{- with $writing }}
+      <section class="patch p-link p-writing">
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        <ul>
+          {{- range .Pages }}
+            <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+          {{- end }}
+        </ul>
+      </section>
+    {{- end }}
+  </div>
+{{ end }}

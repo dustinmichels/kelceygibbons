@@ -1,0 +1,13 @@
+{{ define "main" }}
+  <article class="paper story">
+    <header class="paper-head">
+      <h1 class="paper-title">{{ .Title }}</h1>
+      <dl class="paper-meta">
+        {{- with .Params.category }}<div><dt>Kind</dt><dd>{{ . }}</dd></div>{{ end }}
+        <div><dt>Dated</dt><dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2006" }}</time></dd></div>
+      </dl>
+    </header>
+    <div class="prose">{{ .Content }}</div>
+    <a class="back" href="{{ .Parent.RelPermalink }}">Back to all {{ lower .Parent.Title }}</a>
+  </article>
+{{ end }}

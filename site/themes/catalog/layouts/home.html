@@ -1,0 +1,43 @@
+{{ define "main" }}
+  {{- $name := split site.Params.siteTitle " " }}
+  {{- $last := index $name (sub (len $name) 1) }}
+  {{- $first := delimit (first (sub (len $name) 1) $name) " " }}
+  <section class="wrap home">
+    <div class="drawer">
+      {{- with site.Params.homeTicker }}
+        <ul class="guides">
+          {{- range . }}<li><span>{{ . }}</span></li>{{ end }}
+        </ul>
+      {{- end }}
+      <article class="card">
+        <p class="call-no">
+          <span>{{ upper (substr $last 0 3) }}</span>
+          <span>{{ site.Lastmod.Year }}</span>
+        </p>
+        <div class="entry">
+          <p class="main-entry">{{ $last }}, {{ $first }}.</p>
+          <h1>{{ site.Params.homeSlogan }}</h1>
+          <p class="note">{{ site.Params.homeText }}</p>
+          <p class="note">
+            {{- with site.Params.homeTag1 }}{{ . }}{{ end }}
+            {{- with site.Params.homeTag2 }}; {{ . }}{{ end }}.
+          </p>
+          <p class="card-links">
+            <a href="{{ (site.GetPage "/about").RelPermalink }}">About my research</a>
+            <a href="{{ (site.GetPage "/writing").RelPermalink }}">Read my poems &amp; stories</a>
+          </p>
+        </div>
+        <span class="hole" aria-hidden="true"></span>
+      </article>
+    </div>
+
+    {{- with resources.GetMatch site.Params.homeImg }}
+      {{- with .Fill "960x1200 webp q80 Center" }}
+        <figure class="print">
+          <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Kelcey Gibbons speaking at a podium" />
+          <figcaption>{{ site.Params.siteSubtitle }}</figcaption>
+        </figure>
+      {{- end }}
+    {{- end }}
+  </section>
+{{ end }}

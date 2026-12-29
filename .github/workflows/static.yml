@@ -38,18 +38,27 @@ jobs:
           hugo-version: "latest"
           extended: true
 
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      # Kelcey's fork (kelceygibbons.com) publishes the real site.
       - name: Build Hugo site
+        if: github.repository != 'dustinmichels/kelceygibbons'
         run: hugo --minify
         working-directory: ./site
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
+      # The upstream repo publishes the theme gallery instead.
+      - name: Build theme gallery
+        if: github.repository == 'dustinmichels/kelceygibbons'
+        run: bash gallery/build.sh
+        env:
+          GALLERY_BASE: ${{ steps.pages.outputs.base_path }}/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload the public folder from the build
-          path: "./site/public"
+          path: ${{ github.repository == 'dustinmichels/kelceygibbons' && './gallery/dist' || './site/public' }}
 
       - name: Deploy to GitHub Pages
         id: deployment

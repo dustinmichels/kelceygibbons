@@ -1,0 +1,31 @@
+{{ define "main" }}
+  <article class="wrap vine page about">
+    <h1 class="page-title node">{{ .Title }}</h1>
+    <div class="about-grid">
+      {{- with .Params.feature_image }}
+        {{- with resources.Get . }}
+          {{- with .Resize "800x webp q80" }}
+            <figure class="plate">
+              <div class="plate-mat">
+                <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Kelcey Gibbons playing the accordion" />
+              </div>
+            </figure>
+          {{- end }}
+        {{- end }}
+      {{- end }}
+      <div>
+        <div class="prose">{{ .Content }}</div>
+        {{- if or .Params.block_one_title .Params.block_two_title }}
+          <dl class="label">
+            {{- with .Params.block_one_title }}
+              <div><dt>{{ . }}</dt><dd>{{ $.Params.block_one_content }}</dd></div>
+            {{- end }}
+            {{- with .Params.block_two_title }}
+              <div><dt>{{ . }}</dt><dd>{{ $.Params.block_two_content }}</dd></div>
+            {{- end }}
+          </dl>
+        {{- end }}
+      </div>
+    </div>
+  </article>
+{{ end }}

@@ -1,0 +1,11 @@
+{{ define "main" }}
+  <article class="wrap page story-page">
+    <h1 class="page-title">{{ .Title }}</h1>
+    <p class="story-meta">
+      {{- with .Params.category }}{{ . }}, {{ end -}}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2006" }}</time>
+    </p>
+    <div class="prose">{{ .Content }}</div>
+    <p class="back"><a href="{{ .Parent.RelPermalink }}">Back to all {{ lower .Parent.Title }}</a></p>
+  </article>
+{{ end }}

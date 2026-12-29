@@ -1,0 +1,21 @@
+{{ define "main" }}
+  <article class="frame about">
+    {{- with .Params.feature_image }}
+      {{- with resources.Get . }}
+        {{- with .Resize "400x webp q80" }}
+          <figure class="aside portrait">
+            <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Kelcey Gibbons laughing while playing a red accordion" />
+          </figure>
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    <div>
+      <h1>{{ .Title }}</h1>
+      <div class="prose">{{ .Content }}</div>
+    </div>
+    <dl class="facts">
+      {{- with .Params.block_one_title }}<dt class="aside">{{ . }}</dt><dd>{{ $.Params.block_one_content }}</dd>{{ end }}
+      {{- with .Params.block_two_title }}<dt class="aside">{{ . }}</dt><dd>{{ $.Params.block_two_content }}</dd>{{ end }}
+    </dl>
+  </article>
+{{ end }}

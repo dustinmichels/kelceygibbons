@@ -1,0 +1,14 @@
+{{ define "main" }}
+  <article class="wrap story">
+    <div class="reading">
+      <header class="slip">
+        <p class="call">{{ upper (substr .Title 0 3) }} {{ .Date.Format "2006.01" }}</p>
+        {{- with .Params.category }}<p class="cat">{{ . }}</p>{{ end }}
+        <time class="stamp" datetime="{{ .Date.Format "2006-01-02" }}">{{ upper (.Date.Format "Jan 2006") }}</time>
+      </header>
+      <h1 class="story-title">{{ .Title }}</h1>
+      <div class="prose">{{ .Content }}</div>
+      <a class="back" href="{{ .Parent.RelPermalink }}">All {{ lower .Parent.Title }}</a>
+    </div>
+  </article>
+{{ end }}

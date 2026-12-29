@@ -1,0 +1,23 @@
+{{ define "main" }}
+  <section class="wrap about">
+    {{- with .Params.feature_image }}
+      {{- with resources.Get . }}
+        {{- with .Resize "900x webp q80" }}
+          {{ partial "riso-photo.html" (dict "img" . "alt" "Kelcey Gibbons laughing while playing a red accordion" "class" "about-photo") }}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    <div class="about-text">
+      <h1 class="page-title riso-type" data-text="{{ .Title }}">{{ .Title }}</h1>
+      <div class="prose">{{ .Content }}</div>
+      <dl class="facts">
+        {{- with .Params.block_one_title }}
+          <div><dt>{{ . }}</dt><dd>{{ $.Params.block_one_content }}</dd></div>
+        {{- end }}
+        {{- with .Params.block_two_title }}
+          <div><dt>{{ . }}</dt><dd>{{ $.Params.block_two_content }}</dd></div>
+        {{- end }}
+      </dl>
+    </div>
+  </section>
+{{ end }}

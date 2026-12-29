@@ -1,0 +1,15 @@
+{{- /* Stories as a record's tracklist; reading time stands in for track length */}}
+<ol class="tracklist">
+  {{- range . }}
+    <li>
+      <a class="track" href="{{ .RelPermalink }}">
+        <span class="track-title">{{ .Title }}</span>
+        <span class="track-time">{{ .ReadingTime }} min read</span>
+      </a>
+      <p class="track-note">
+        {{- with .Params.category }}<span class="track-cat">{{ . }}.</span> {{ end -}}
+        {{ .Params.excerpt | default .Summary }}
+      </p>
+    </li>
+  {{- end }}
+</ol>

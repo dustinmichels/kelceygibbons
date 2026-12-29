@@ -1,0 +1,11 @@
+{{ define "main" }}
+  <article class="wrap vine page story-page">
+    <h1 class="page-title node">{{ .Title }}</h1>
+    <p class="story-meta">
+      {{- with .Params.category }}{{ . }}, {{ end -}}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2006" }}</time>
+    </p>
+    <div class="prose">{{ .Content }}</div>
+    <p class="back seed-node"><a href="{{ .Parent.RelPermalink }}">All {{ lower .Parent.Title }}</a></p>
+  </article>
+{{ end }}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+  <head>
+    {{ partial "head.html" . }}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    {{- /* cyanotype duotone: maps luminance from Prussian blue to paper white */}}
+    <svg class="defs" aria-hidden="true" focusable="false" width="0" height="0">
+      <filter id="cyanotype" color-interpolation-filters="sRGB">
+        <feComponentTransfer>
+          <feFuncR type="linear" slope="1.18" intercept="-0.08" />
+          <feFuncG type="linear" slope="1.18" intercept="-0.08" />
+          <feFuncB type="linear" slope="1.18" intercept="-0.08" />
+        </feComponentTransfer>
+        <feColorMatrix type="matrix" values="0.1826 0.6144 0.0620 0 0.059  0.1601 0.5385 0.0544 0 0.196  0.1367 0.4599 0.0464 0 0.341  0 0 0 1 0" />
+      </filter>
+    </svg>
+    <div class="sheet">
+      {{ partial "header.html" . }}
+      <main id="main">
+        {{ block "main" . }}{{ end }}
+      </main>
+      {{ partial "footer.html" . }}
+    </div>
+  </body>
+</html>

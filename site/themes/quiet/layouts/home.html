@@ -1,0 +1,47 @@
+{{ define "main" }}
+  <section class="frame home">
+    {{- with resources.GetMatch site.Params.homeImg }}
+      {{- /* crop to head and shoulders: the face sits left of centre in the original */}}
+      {{- with (.Crop "2000x1467 BottomLeft").Crop "760x880 Top" }}
+        {{- with .Resize "400x webp q82" }}
+          <figure class="aside portrait">
+            <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Kelcey Gibbons, smiling, at a lectern" />
+            <figcaption>
+              {{- with site.Params.homeTag1 }}<span>{{ . }}</span>{{ end }}
+              {{- with site.Params.homeTag2 }}<span>{{ . }}</span>{{ end }}
+            </figcaption>
+          </figure>
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    <div class="intro">
+      <h1 class="display">{{ site.Params.siteTitle }}</h1>
+      <p class="subtitle">{{ site.Params.siteSubtitle }}</p>
+      <p class="lede">{{ site.Params.homeText }}</p>
+      {{- with site.Params.homeSlogan }}<p class="motto">{{ . }}</p>{{ end }}
+    </div>
+
+    {{- with site.Params.homeTicker }}
+      <h2 class="aside">Interests</h2>
+      <ul class="runin">
+        {{- range . }}<li>{{ . }}</li>{{ end }}
+      </ul>
+    {{- end }}
+
+    {{- with site.GetPage "/writing" }}
+      <h2 class="aside"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <ul class="entries">
+        {{- range .Pages }}
+          <li>
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Params.category }}, <i>{{ lower . }}</i>{{ end }}
+          </li>
+        {{- end }}
+      </ul>
+    {{- end }}
+
+    {{- with site.GetPage "/cv" }}
+      <h2 class="aside"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <p>Publications, talks, and interviews are listed in my <a href="{{ .RelPermalink }}">curriculum vitae</a>.</p>
+    {{- end }}
+  </section>
+{{ end }}

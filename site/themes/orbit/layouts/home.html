@@ -1,0 +1,40 @@
+{{ define "main" }}
+  <section class="wrap hero">
+    <div class="hero-text">
+      <h1>{{ site.Params.homeSlogan }}</h1>
+      <p class="hero-intro">{{ site.Params.homeText }}</p>
+      <ul class="roles">
+        {{- with site.Params.homeTag1 }}<li>{{ . }}</li>{{ end }}
+        {{- with site.Params.homeTag2 }}<li>{{ . }}</li>{{ end }}
+      </ul>
+      <div class="actions">
+        <a class="button button-primary" href="{{ (site.GetPage "/about").RelPermalink }}">About my research</a>
+        <a class="button" href="{{ (site.GetPage "/writing").RelPermalink }}">Read my stories</a>
+      </div>
+    </div>
+
+    {{- $orbit := delimit site.Params.homeTicker "  ✦  " }}
+    <figure class="portal">
+      <svg viewBox="0 0 600 600" role="img" aria-label="{{ delimit site.Params.homeTicker ", " }}">
+        <defs>
+          <path id="orbit-path" d="M300,300 m-262,0 a262,262 0 1,1 524,0 a262,262 0 1,1 -524,0" />
+        </defs>
+        <circle class="ring ring-dots" cx="300" cy="300" r="294" />
+        <circle class="ring" cx="300" cy="300" r="232" />
+        <g class="orbit-spin">
+          <text class="orbit-text">
+            <textPath href="#orbit-path" textLength="1640" lengthAdjust="spacing">{{ $orbit }}  ✦</textPath>
+          </text>
+          <circle class="moon" cx="300" cy="6" r="10" />
+        </g>
+      </svg>
+      <div class="portal-window">
+        {{- with resources.GetMatch site.Params.homeImg }}
+          {{- with .Resize "1200x webp q80" }}
+            <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Kelcey Gibbons speaking at a podium" />
+          {{- end }}
+        {{- end }}
+      </div>
+    </figure>
+  </section>
+{{ end }}

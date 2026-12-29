@@ -1,0 +1,26 @@
+<footer class="site-footer">
+  <div class="wrap soil">
+    {{- /* The vine's roots: continues the stem drawn down every page */}}
+    <svg class="roots" viewBox="0 0 220 120" aria-hidden="true" focusable="false">
+      <path d="M28 0C28 18 26 30 28 44C30 60 22 78 18 96C16 104 12 112 6 118"/>
+      <path d="M28 40C40 52 58 56 74 70C86 80 92 96 104 104"/>
+      <path d="M27 54C18 62 10 66 2 70"/>
+      <path class="thin" d="M74 70C84 68 96 72 108 70C126 68 138 76 152 74M58 58C64 46 74 42 84 40M104 104C114 104 120 110 132 112M22 76C30 86 34 96 44 104M44 104C46 110 52 114 56 120M108 70C116 78 118 86 128 90"/>
+      <ellipse class="seed" cx="168" cy="56" rx="9" ry="5" transform="rotate(-18 168 56)"/>
+      <ellipse class="seed" cx="196" cy="92" rx="7" ry="4" transform="rotate(24 196 92)"/>
+    </svg>
+    <div class="foot">
+      <p class="foot-name">{{ site.Params.siteTitle }}</p>
+      {{- with site.Params.social }}
+        <ul class="social">
+          {{- with .twitter }}<li><a href="{{ . }}" rel="noopener">X</a></li>{{ end }}
+          {{- with .linkedin }}<li><a href="{{ . }}" rel="noopener">LinkedIn</a></li>{{ end }}
+          {{- with .googleScholar }}<li><a href="{{ . }}" rel="noopener">Google Scholar</a></li>{{ end }}
+          {{- with .mitProfile }}<li><a href="{{ . }}" rel="noopener">MIT profile</a></li>{{ end }}
+          {{- with .email }}<li><a href="{{ . }}">Email</a></li>{{ end }}
+        </ul>
+      {{- end }}
+      <p class="foot-copy">© {{ now.Year }} {{ site.Params.siteTitle }}</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,12 @@
+<footer class="site-footer frame">
+  <p class="aside">&copy; {{ now.Year }} {{ site.Params.siteTitle }}</p>
+  {{- with site.Params.social }}
+    <ul class="links">
+      {{- with .email }}<li><a href="{{ . }}">{{ strings.TrimPrefix "mailto:" . }}</a></li>{{ end }}
+      {{- with .mitProfile }}<li><a href="{{ . }}" rel="noopener">MIT HASTS profile</a></li>{{ end }}
+      {{- with .googleScholar }}<li><a href="{{ . }}" rel="noopener">Google Scholar</a></li>{{ end }}
+      {{- with .linkedin }}<li><a href="{{ . }}" rel="noopener">LinkedIn</a></li>{{ end }}
+      {{- with .twitter }}<li><a href="{{ . }}" rel="noopener">X</a></li>{{ end }}
+    </ul>
+  {{- end }}
+</footer>

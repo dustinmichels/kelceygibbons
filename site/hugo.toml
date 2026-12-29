@@ -1,5 +1,5 @@
 baseURL = 'https://kelceygibbons.com/'
-languageCode = 'en-us'
+locale = 'en-us'
 title = 'Kelcey Gibbons | MIT Historian'
 theme = "personal"
 canonifyURLs = true

@@ -1,0 +1,13 @@
+{{ define "main" }}
+  <article class="wrap page story-page">
+    <header class="story-head">
+      <h1 class="page-title riso-type" data-text="{{ .Title }}">{{ .Title }}</h1>
+      <p class="story-meta">
+        {{- with .Params.category }}{{ . }}, {{ end -}}
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2006" }}</time>
+      </p>
+    </header>
+    <div class="sheet zine-page prose">{{ .Content }}</div>
+    <a class="cutout back" href="{{ .Parent.RelPermalink }}">Back to all {{ lower .Parent.Title }}</a>
+  </article>
+{{ end }}
