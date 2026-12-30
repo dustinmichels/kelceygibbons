@@ -1,0 +1,5 @@
+<header class="title-band">
+  {{ partial "svg/sunrise.html" . }}
+  {{- with .crumb }}<a class="crumb" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+  <h1 class="page-title">{{ .title }}</h1>
+</header>

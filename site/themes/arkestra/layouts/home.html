@@ -1,0 +1,47 @@
+{{ define "main" }}
+  {{- $legend := slice site.Params.siteTitle site.Params.siteSubtitle site.Params.homeTag1 }}
+  {{- $legend = $legend | append site.Params.homeTicker }}
+  <section class="hero">
+    <div class="hero-medallion">
+      {{- $img := "" }}
+      {{- with resources.GetMatch site.Params.homeImg }}{{ $img = .Resize "1100x webp q80" }}{{ end }}
+      {{ partial "svg/medallion.html" (dict "img" $img "alt" "Kelcey Gibbons speaking at a podium, framed in a gold cosmic medallion" "legend" (delimit $legend "  ✶  " | upper)) }}
+    </div>
+    <div class="hero-type">
+      <p class="artist">{{ site.Params.siteTitle }}</p>
+      <p class="artist-sub">{{ site.Params.siteSubtitle }}</p>
+      <h1 class="album">
+        {{- range split site.Params.homeSlogan " " }}
+          <span class="{{ if le (len .) 3 }}album-small{{ else }}album-word{{ end }}">{{ . }}</span>
+        {{- end }}
+      </h1>
+      <ul class="roles">
+        {{- with site.Params.homeTag1 }}<li>{{ . }}</li>{{ end }}
+        {{- with site.Params.homeTag2 }}<li>{{ . }}</li>{{ end }}
+      </ul>
+    </div>
+  </section>
+
+  {{ partial "svg/band.html" (dict "class" "band-gold") }}
+
+  <section class="invocation">
+    <div class="invocation-text">
+      <p class="lede">{{ site.Params.homeText }}</p>
+      <a class="button" href="{{ (site.GetPage "/about").RelPermalink }}">About my research</a>
+    </div>
+    <div class="interests">
+      {{ partial "svg/orrery.html" site.Params.homeTicker }}
+      <ul class="interest-list" aria-label="Interests">
+        {{- range $i, $t := site.Params.homeTicker }}<li class="p{{ $i }}">{{ $t }}</li>{{ end }}
+      </ul>
+    </div>
+  </section>
+
+  {{- with site.GetPage "/writing" }}
+    <section class="home-stories" aria-labelledby="home-stories">
+      {{ partial "svg/winged-sun.html" (dict "class" "divider") }}
+      <h2 id="home-stories" class="section-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      {{ partial "cartouches.html" .Pages }}
+    </section>
+  {{- end }}
+{{ end }}

@@ -1,0 +1,24 @@
+{{- /* The winged sun disc: divider between sections and the colophon seal */ -}}
+<svg class="winged {{ .class }}" viewBox="-210 -46 420 92" aria-hidden="true" focusable="false">
+  <g filter="url(#wobble)" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+    {{- range $side := slice 1 -1 }}
+      <g transform="scale({{ $side }} 1)">
+        <path d="M22 -12 C70 -34 140 -36 204 -22 C140 -14 80 -10 22 -2Z" fill="var(--turq)" fill-opacity="0.35" />
+        <path d="M22 -2 C70 -12 128 -14 176 -6 C124 -1 72 2 22 6Z" fill="var(--ultra)" fill-opacity="0.6" />
+        <path d="M22 6 C62 4 104 4 146 10 C104 14 62 16 22 14Z" fill="var(--verm)" fill-opacity="0.35" />
+        {{- range $i := seq 0 13 }}
+          {{- $x := add 34 (mul $i 12) }}
+          <path d="M{{ $x }} {{ sub -14 (div (mul $i 6) 10) }} L{{ add $x 5 }} {{ sub -5 (div (mul $i 3) 10) }}" stroke-width="1.1" />
+        {{- end }}
+        {{- range $i := seq 0 9 }}
+          {{- $x := add 34 (mul $i 13) }}
+          <path d="M{{ $x }} -1 L{{ add $x 4 }} 4" stroke-width="1.1" />
+        {{- end }}
+      </g>
+    {{- end }}
+    <path d="M-16 -20 Q0 -30 16 -20 M-9 22 Q-14 34 -24 36 M9 22 Q14 34 24 36" />
+  </g>
+  <circle r="17" fill="var(--verm)" stroke="currentColor" stroke-width="2.2" />
+  <circle r="10" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="1 3" stroke-linecap="round" />
+  <circle r="3" fill="currentColor" />
+</svg>

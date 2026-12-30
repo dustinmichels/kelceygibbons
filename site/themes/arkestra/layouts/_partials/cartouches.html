@@ -1,0 +1,13 @@
+{{- /* Stories as cartouches: each title enclosed in an oval cartouche tied off with a bar */}}
+<ol class="cartouches">
+  {{- range . }}
+    <li class="cartouche">
+      <a class="cartouche-name" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      <p class="cartouche-meta">
+        {{- with .Params.category }}{{ . }}, {{ end -}}
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2006" }}</time>
+      </p>
+      <p class="cartouche-note">{{ .Params.excerpt | default .Summary }}</p>
+    </li>
+  {{- end }}
+</ol>

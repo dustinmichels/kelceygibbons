@@ -1,0 +1,4 @@
+{{- /* Opens the papyrus panel's ornate frame; corners are stamped in all four positions */ -}}
+<div class="frame-corners" aria-hidden="true">
+  {{- range slice "tl" "tr" "br" "bl" }}{{ partial "svg/corner.html" (dict "class" .) }}{{ end }}
+</div>

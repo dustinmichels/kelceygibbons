@@ -1,0 +1,15 @@
+<footer class="panel">
+  <div class="panel-bar">
+    <p class="panel-name"><span class="lamp on" aria-hidden="true"></span>{{ site.Params.siteTitle }}</p>
+    {{- with site.Params.social }}
+      <ul class="keys" aria-label="Elsewhere">
+        {{- with .twitter }}<li><a class="key" href="{{ . }}" rel="noopener">X</a></li>{{ end }}
+        {{- with .linkedin }}<li><a class="key" href="{{ . }}" rel="noopener">LinkedIn</a></li>{{ end }}
+        {{- with .googleScholar }}<li><a class="key" href="{{ . }}" rel="noopener">Google Scholar</a></li>{{ end }}
+        {{- with .mitProfile }}<li><a class="key" href="{{ . }}" rel="noopener">MIT profile</a></li>{{ end }}
+        {{- with .email }}<li><a class="key" href="{{ . }}">Email</a></li>{{ end }}
+      </ul>
+    {{- end }}
+    <p class="panel-year">© {{ now.Year }}</p>
+  </div>
+</footer>

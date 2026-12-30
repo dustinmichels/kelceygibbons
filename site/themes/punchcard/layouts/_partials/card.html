@@ -1,0 +1,33 @@
+{{- /*
+  An IBM 5081-style 80-column card, punched in Hollerith code (data/hollerith.toml).
+  Params: id (unique on the page), text (columns 1-72), seq (columns 73-80), label (accessible name; omit to hide).
+  Units are hundredths of an inch: 7.375 x 3.25 in, 0.087 in column pitch, 0.25 in row pitch.
+*/}}
+{{- $line := printf "%-72.72s%8.8s" (upper (.text | default "")) (.seq | default "") }}
+{{- $code := hugo.Data.hollerith }}
+{{- $xs := slice }}
+{{- $holes := slice }}
+{{- range $i, $ch := split $line "" }}
+  {{- $x := add 25.1 (mul $i 8.7) }}
+  {{- $xs = $xs | append (printf "%.1f" $x) }}
+  {{- with index $code (lower $ch) }}
+    {{- range . }}
+      {{- $y := cond (eq . 12) 25 (cond (eq . 11) 50 (add 75 (mul . 25))) }}
+      {{- $holes = $holes | append (printf "M%.2f %.2fh5.5v12.5h-5.5z" (sub $x 2.75) (sub $y 6.25)) }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- $x := delimit $xs " " }}
+{{- $d := printf "M18 0H737.5V325H0V18Z%s" (delimit $holes "") }}
+<svg class="card {{ .class }}" viewBox="0 0 737.5 325" {{ with .label }}role="img" aria-label="{{ . }}"{{ else }}aria-hidden="true" focusable="false"{{ end }}>
+  <defs><clipPath id="{{ .id }}"><path clip-rule="evenodd" d="{{ $d }}" /></clipPath></defs>
+  <path class="card-stock" fill-rule="evenodd" d="{{ $d }}" />
+  <g clip-path="url(#{{ .id }})" text-anchor="middle">
+    <g class="card-digits">
+      {{- range $r := seq 0 9 }}
+        <text x="{{ $x }}" y="{{ add 78.4 (mul $r 25) }}">{{ strings.Repeat 80 (string $r) }}</text>
+      {{- end }}
+    </g>
+    <text class="card-interp" x="{{ $x }}" y="11.5">{{ $line }}</text>
+  </g>
+</svg>

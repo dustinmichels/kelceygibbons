@@ -1,0 +1,29 @@
+{{ define "main" }}
+  <article class="about">
+    <header class="page-head">
+      <h1 class="display mega">{{ .Title }}</h1>
+    </header>
+    <div class="about-grid">
+      {{- with .Params.feature_image }}
+        {{- with resources.Get . }}
+          {{- with .Resize "900x webp q80" }}
+            <figure class="porthole">
+              <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Kelcey Gibbons laughing as she plays the accordion" />
+            </figure>
+          {{- end }}
+        {{- end }}
+      {{- end }}
+      <div class="panel about-text">
+        <div class="prose">{{ .Content }}</div>
+      </div>
+      <dl class="registry">
+        {{- with .Params.block_one_title }}
+          <div><dt>{{ . }}</dt><dd>{{ $.Params.block_one_content }}</dd></div>
+        {{- end }}
+        {{- with .Params.block_two_title }}
+          <div><dt>{{ . }}</dt><dd>{{ $.Params.block_two_content }}</dd></div>
+        {{- end }}
+      </dl>
+    </div>
+  </article>
+{{ end }}

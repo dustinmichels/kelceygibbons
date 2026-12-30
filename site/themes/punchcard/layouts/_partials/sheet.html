@@ -1,0 +1,12 @@
+{{- /* A length of continuous-feed green-bar paper with tractor holes, as it comes off the line printer */}}
+<article class="sheet{{ with .Layout }} sheet-{{ . }}{{ end }}">
+  <div class="sheet-body">
+    <p class="sheet-run" aria-hidden="true">
+      <span>{{ upper site.Params.siteTitle }}</span>
+      <span>{{ upper .Title }}</span>
+      <span>RUN {{ upper (.Date.Format "02 Jan 2006") }}</span>
+    </p>
+    <h1 class="sheet-title">{{ .Title }}</h1>
+    <div class="prose">{{ .Content }}</div>
+  </div>
+</article>

@@ -1,0 +1,34 @@
+{{- define "_partials/inline/nav-items.html" }}
+  {{- $page := . }}
+  {{- range site.Menus.main }}
+    {{- /* Home is an ancestor of every page, so only an exact match marks it current */}}
+    {{- $current := or ($page.IsMenuCurrent "main" .) (and (ne .PageRef "/") ($page.HasMenuCurrent "main" .)) }}
+    <li><a href="{{ .URL }}" {{ if $current }}aria-current="page"{{ end }}>{{ .Name }}</a></li>
+  {{- end }}
+{{- end }}
+
+<header class="masthead">
+  <div class="bar">
+    <a class="brand" href="{{ site.Home.RelPermalink }}">
+      <svg class="brand-ship" viewBox="0 0 64 32" aria-hidden="true" focusable="false">
+        <ellipse cx="32" cy="12" rx="11" ry="9" class="bs-dome" />
+        <ellipse cx="32" cy="18" rx="30" ry="7" class="bs-hull" />
+        <ellipse cx="32" cy="17" rx="30" ry="2.2" class="bs-band" />
+        <path d="M24 24 L40 24 L46 32 L18 32 Z" class="bs-beam" />
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">{{ site.Params.siteTitle }}</span>
+        <span class="brand-sub">{{ site.Params.siteSubtitle }}</span>
+      </span>
+    </a>
+    <nav class="nav-desktop" aria-label="Main">
+      <ul class="nav-list">{{ partial "inline/nav-items.html" . }}</ul>
+    </nav>
+    <details class="nav-mobile">
+      <summary>Menu</summary>
+      <nav aria-label="Main">
+        <ul class="nav-list">{{ partial "inline/nav-items.html" . }}</ul>
+      </nav>
+    </details>
+  </div>
+</header>

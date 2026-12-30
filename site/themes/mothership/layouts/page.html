@@ -1,0 +1,10 @@
+{{ define "main" }}
+  <article class="sheet{{ with .Layout }} sheet-{{ . }}{{ end }}">
+    <header class="page-head">
+      <h1 class="display mega">{{ .Title }}</h1>
+    </header>
+    <div class="panel">
+      <div class="prose">{{ .Content }}</div>
+    </div>
+  </article>
+{{ end }}

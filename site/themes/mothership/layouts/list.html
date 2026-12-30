@@ -1,0 +1,9 @@
+{{ define "main" }}
+  <section class="list">
+    <header class="page-head">
+      <h1 class="display mega">{{ .Title }}</h1>
+      {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+    </header>
+    {{ partial "transmissions.html" .Pages }}
+  </section>
+{{ end }}

@@ -1,0 +1,9 @@
+{{ define "main" }}
+  <section class="bay bay-page">
+    <div class="bay-inner">
+      <h1 class="bay-title">{{ .Title }}</h1>
+      {{- with .Content }}<div class="bay-text">{{ . }}</div>{{ end }}
+      {{ partial "deck.html" .Pages }}
+    </div>
+  </section>
+{{ end }}

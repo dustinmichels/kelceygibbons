@@ -1,0 +1,9 @@
+{{ define "main" }}
+  <article>
+    {{ partial "title.html" (dict "title" .Title) }}
+    <div class="papyrus{{ if eq .Layout "cv" }} cv{{ end }}">
+      {{ partial "frame.html" . }}
+      <div class="prose">{{ .Content }}</div>
+    </div>
+  </article>
+{{ end }}

@@ -1,0 +1,17 @@
+{{- /* Stories as numbered catalogue entries. Expects dict: pages, h (heading level) */}}
+<ol class="entries">
+  {{- range $i, $p := .pages }}
+    <li class="entry">
+      <p class="entry-no">Cat. {{ add $i 1 }}</p>
+      <div class="entry-body">
+        <h{{ $.h }} class="entry-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h{{ $.h }}>
+        <p class="entry-label">{{ $p.Params.excerpt | default $p.Summary }}</p>
+      </div>
+      <p class="entry-meta">
+        {{- with $p.Params.category }}<span>{{ . }}</span>{{ end }}
+        <span><time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "January 2006" }}</time></span>
+        <span>{{ $p.ReadingTime }} min read</span>
+      </p>
+    </li>
+  {{- end }}
+</ol>

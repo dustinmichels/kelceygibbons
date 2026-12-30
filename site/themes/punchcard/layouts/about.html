@@ -1,0 +1,20 @@
+{{ define "main" }}
+  <div class="floor about">
+    <aside class="badge" aria-label="Identification">
+      <div class="badge-band">{{ site.Params.siteSubtitle }}</div>
+      {{- with .Params.feature_image }}
+        {{- with resources.Get . }}
+          {{- with .Fill "600x700 webp q80 Center" }}
+            <img class="badge-photo" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Kelcey Gibbons laughing as she plays the accordion" />
+          {{- end }}
+        {{- end }}
+      {{- end }}
+      <p class="badge-name">{{ site.Params.siteTitle }}</p>
+      <dl class="badge-facts">
+        {{- with .Params.block_one_title }}<div><dt>{{ . }}</dt><dd>{{ $.Params.block_one_content }}</dd></div>{{ end }}
+        {{- with .Params.block_two_title }}<div><dt>{{ . }}</dt><dd>{{ $.Params.block_two_content }}</dd></div>{{ end }}
+      </dl>
+    </aside>
+    {{ partial "sheet.html" . }}
+  </div>
+{{ end }}

@@ -1,0 +1,35 @@
+{{ define "main" }}
+  <div class="floor story">
+    <header class="job">
+      {{- /* the job card that leads a deck into the reader */}}
+      {{ partial "card.html" (dict "id" "job" "class" "job-card" "text" .Title "seq" (printf "KG%s" (.Date.Format "200601"))) }}
+      <div class="job-info">
+        <a class="crumb" href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a>
+        <h1 class="job-title">{{ .Title }}</h1>
+        <dl class="job-fields">
+          {{- with .Params.category }}<div><dt>Written as</dt><dd>{{ . }}</dd></div>{{ end }}
+          <div><dt>Dated</dt><dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2006" }}</time></dd></div>
+          <div><dt>Length</dt><dd>{{ .ReadingTime }} min read</dd></div>
+        </dl>
+      </div>
+    </header>
+    <article class="sheet sheet-story">
+      <div class="sheet-body">
+        <p class="sheet-run" aria-hidden="true">
+          <span>{{ upper site.Params.siteTitle }}</span>
+          <span>{{ upper .Title }}</span>
+          <span>RUN {{ upper (.Date.Format "02 Jan 2006") }}</span>
+        </p>
+        <div class="prose">
+          {{ .Content }}
+          <p class="signature">{{ site.Params.siteTitle }}</p>
+        </div>
+      </div>
+    </article>
+    <nav class="flip" aria-label="More poems and stories">
+      {{- with .PrevInSection }}<a class="key" href="{{ .RelPermalink }}"><span class="flip-dir">Previous</span> {{ .Title }}</a>{{ end }}
+      <a class="key" href="{{ .Parent.RelPermalink }}">All {{ lower .Parent.Title }}</a>
+      {{- with .NextInSection }}<a class="key" href="{{ .RelPermalink }}"><span class="flip-dir">Next</span> {{ .Title }}</a>{{ end }}
+    </nav>
+  </div>
+{{ end }}

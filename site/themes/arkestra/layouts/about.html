@@ -1,0 +1,24 @@
+{{ define "main" }}
+  {{ partial "title.html" (dict "title" .Title) }}
+  <div class="papyrus about">
+    {{ partial "frame.html" . }}
+    {{- with .Params.feature_image }}
+      {{- with resources.Get . }}
+        {{- with .Resize "800x webp q80" }}
+          <figure class="arch">
+            <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Kelcey Gibbons laughing as she plays the accordion" />
+          </figure>
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    <div class="prose">{{ .Content }}</div>
+    <dl class="facts">
+      {{- with .Params.block_one_title }}
+        <div><dt>{{ . }}</dt><dd>{{ $.Params.block_one_content }}</dd></div>
+      {{- end }}
+      {{- with .Params.block_two_title }}
+        <div><dt>{{ . }}</dt><dd>{{ $.Params.block_two_content }}</dd></div>
+      {{- end }}
+    </dl>
+  </div>
+{{ end }}

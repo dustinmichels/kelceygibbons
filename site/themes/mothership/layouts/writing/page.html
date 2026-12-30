@@ -1,0 +1,24 @@
+{{ define "main" }}
+  <article class="story">
+    <header class="page-head story-head">
+      <a class="crumb" href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a>
+      <h1 class="display mega">{{ .Title }}</h1>
+      <dl class="story-meta">
+        {{- with .Params.category }}<div><dt>Written as</dt><dd>{{ . }}</dd></div>{{ end }}
+        <div><dt>Received</dt><dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2006" }}</time></dd></div>
+        <div><dt>Length</dt><dd>{{ .ReadingTime }} min read</dd></div>
+      </dl>
+    </header>
+    <div class="panel story-panel">
+      <div class="prose">
+        {{ .Content }}
+        <p class="signature">{{ site.Params.siteTitle }}</p>
+      </div>
+    </div>
+    <nav class="flip" aria-label="More poems and stories">
+      {{- with .PrevInSection }}<a class="flip-prev" href="{{ .RelPermalink }}"><span>Previous transmission</span> {{ .Title }}</a>{{ end }}
+      <a class="flip-all" href="{{ .Parent.RelPermalink }}">All {{ lower .Parent.Title }}</a>
+      {{- with .NextInSection }}<a class="flip-next" href="{{ .RelPermalink }}"><span>Next transmission</span> {{ .Title }}</a>{{ end }}
+    </nav>
+  </article>
+{{ end }}

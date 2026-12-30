@@ -1,0 +1,20 @@
+{{- /* Stories logged as incoming transmissions, newest first */}}
+<ol class="tx-list">
+  {{- range . }}
+    <li class="tx">
+      <svg class="tx-signal" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <circle cx="20" cy="20" r="3" />
+        <path d="M12 12a11.3 11.3 0 0 0 0 16M28 12a11.3 11.3 0 0 1 0 16M7 7a18.4 18.4 0 0 0 0 26M33 7a18.4 18.4 0 0 1 0 26" />
+      </svg>
+      <div class="tx-body">
+        <h3 class="tx-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <p class="tx-excerpt">{{ .Params.excerpt | default .Summary }}</p>
+        <p class="tx-meta">
+          {{- with .Params.category }}<span>{{ . }}</span>{{ end }}
+          <span>Received <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2006" }}</time></span>
+          <span>{{ .ReadingTime }} min read</span>
+        </p>
+      </div>
+    </li>
+  {{- end }}
+</ol>

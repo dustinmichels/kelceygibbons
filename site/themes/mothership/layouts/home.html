@@ -1,0 +1,49 @@
+{{ define "main" }}
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-sky" aria-hidden="true">
+      <canvas class="hero-canvas" data-mothership></canvas>
+    </div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-title" class="slogan">
+          {{- range $i, $w := split site.Params.homeSlogan " " }}
+            <span class="slogan-word w{{ $i }}">{{ $w }}</span>
+          {{- end }}
+        </h1>
+        <p class="hero-text">{{ site.Params.homeText }}</p>
+        <ul class="crew" aria-label="Roles">
+          {{- with site.Params.homeTag1 }}<li>{{ . }}</li>{{ end }}
+          {{- with site.Params.homeTag2 }}<li>{{ . }}</li>{{ end }}
+        </ul>
+        <a class="btn" href="{{ (site.GetPage "/about").RelPermalink }}">About my research</a>
+      </div>
+      <div class="hero-beam">
+        <div class="ship-slot" data-ship-slot aria-hidden="true"><div class="saucer"></div></div>
+        <figure class="beam" data-beam>
+          {{- with resources.GetMatch site.Params.homeImg }}
+            {{- with .Resize "1400x webp q82" }}
+              <div class="cone"><img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Kelcey Gibbons smiling and gesturing as she speaks at a podium" fetchpriority="high" /></div>
+            {{- end }}
+          {{- end }}
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  {{- with site.Params.homeTicker }}
+    <section class="dial" aria-label="Interests">
+      <ul class="dial-band">
+        {{- range . }}<li>{{ . }}</li>{{ end }}
+      </ul>
+    </section>
+  {{- end }}
+
+  {{- with site.GetPage "/writing" }}
+    <section class="home-tx" aria-labelledby="home-tx">
+      <header class="section-head">
+        <h2 id="home-tx" class="display"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      </header>
+      {{ partial "transmissions.html" .Pages }}
+    </section>
+  {{- end }}
+{{ end }}

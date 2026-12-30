@@ -1,0 +1,39 @@
+{{- define "_partials/inline/switches.html" }}
+  {{- $page := . }}
+  {{- range site.Menus.main }}
+    {{- /* Home is an ancestor of every page, so only an exact match marks it current */}}
+    {{- $current := or ($page.IsMenuCurrent "main" .) (and (ne .PageRef "/") ($page.HasMenuCurrent "main" .)) }}
+    <li>
+      <a class="switch" href="{{ .URL }}" {{ if $current }}aria-current="page"{{ end }}>
+        <span class="lamp" aria-hidden="true"></span>
+        <span class="toggle" aria-hidden="true"></span>
+        <span class="switch-label">{{ .Name }}</span>
+      </a>
+    </li>
+  {{- end }}
+{{- end }}
+
+<header class="console">
+  <div class="console-bar">
+    <a class="plate" href="{{ site.Home.RelPermalink }}">
+      <span class="plate-name">{{ site.Params.siteTitle }}</span>
+      <span class="plate-sub">{{ site.Params.siteSubtitle }}</span>
+    </a>
+    {{- /* the storage register: a fixed pattern, a few lamps blink like a machine at work */}}
+    <div class="register" aria-hidden="true">
+      {{- range $i := seq 0 31 }}
+        {{- $lit := lt (mod (add (mul $i 7) 3) 5) 2 }}
+        <span class="bit{{ if $lit }} on{{ end }}{{ if eq (mod $i 11) 4 }} blink{{ end }}{{ if eq (mod $i 13) 9 }} red{{ end }}" style="--d: {{ mod (mul $i 37) 23 }}"></span>
+      {{- end }}
+    </div>
+    <nav class="switches" aria-label="Main">
+      <ul>{{ partial "inline/switches.html" . }}</ul>
+    </nav>
+    <details class="nav-mobile">
+      <summary><span class="lamp" aria-hidden="true"></span>Menu</summary>
+      <nav aria-label="Main">
+        <ul>{{ partial "inline/switches.html" . }}</ul>
+      </nav>
+    </details>
+  </div>
+</header>

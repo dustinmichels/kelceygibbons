@@ -1,10 +1,11 @@
 {{- define "_partials/inline/nav-items.html" }}
   {{- $page := . }}
-  {{- range site.Menus.main }}
+  {{- range $i, $_ := site.Menus.main }}
     {{- /* Home is an ancestor of every page, so only an exact match marks it current */}}
     {{- $current := or ($page.IsMenuCurrent "main" .) (and (ne .PageRef "/") ($page.HasMenuCurrent "main" .)) }}
     <li>
       <a class="drawer-front" href="{{ .URL }}" {{ if $current }}aria-current="page"{{ end }}>
+        <span class="drawer-no" aria-hidden="true">{{ add $i 1 | printf "%02d" }}</span>
         <span class="label-holder"><span class="label-card">{{ .Name }}</span></span>
         <span class="pull" aria-hidden="true"></span>
       </a>

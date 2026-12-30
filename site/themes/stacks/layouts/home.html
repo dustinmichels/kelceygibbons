@@ -1,0 +1,71 @@
+{{ define "main" }}
+  <section class="vitrine" aria-labelledby="hero-name">
+    <div class="vitrine-text">
+      <h1 id="hero-name" class="hero-name">
+        {{- range split site.Params.siteTitle " " }}<span>{{ . }}</span> {{ end -}}
+      </h1>
+      <p class="hero-sub">
+        {{- range split site.Params.siteSubtitle "//" }}<span>{{ strings.TrimSpace . }}</span>{{ end -}}
+      </p>
+      <p class="hero-slogan">{{ site.Params.homeSlogan }}</p>
+    </div>
+
+    <div class="stage" data-armillary data-rings="{{ site.Params.homeTicker | jsonify }}">
+      <canvas class="stage-canvas" aria-hidden="true"></canvas>
+      <div class="stage-still" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <aside class="wall-label" aria-labelledby="wall-title">
+        <p id="wall-title" class="wall-title">Armillary of interests</p>
+        <p class="wall-medium">Brass, glass, evening light</p>
+        <ul class="wall-rings">
+          {{- range site.Params.homeTicker }}<li>{{ . }}</li>{{ end }}
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="folio intro" aria-label="Introduction">
+    {{- with resources.GetMatch site.Params.homeImg }}
+      {{- with .Resize "1400x webp q80" }}
+        <figure class="plate intro-plate">
+          <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Kelcey Gibbons smiling and gesturing as she speaks at a podium" />
+          <figcaption><span class="plate-no">Plate I</span> At the podium, mid-sentence.</figcaption>
+        </figure>
+      {{- end }}
+    {{- end }}
+    <div class="intro-text">
+      <p class="lede">{{ site.Params.homeText }}</p>
+      <ul class="roles">
+        {{- with site.Params.homeTag1 }}<li>{{ . }}</li>{{ end }}
+        {{- with site.Params.homeTag2 }}<li>{{ . }}</li>{{ end }}
+      </ul>
+      <a class="more" href="{{ (site.GetPage "/about").RelPermalink }}">About my research</a>
+    </div>
+  </section>
+
+  {{- with site.GetPage "/writing" }}
+    <section class="gallery-room" aria-labelledby="home-entries">
+      <div class="folio">
+        <h2 id="home-entries" class="room-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        {{ partial "entries.html" (dict "pages" .Pages "h" 3) }}
+      </div>
+    </section>
+  {{- end }}
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  {{- with resources.Get "js/armillary.js" }}
+    {{- if hugo.IsDevelopment }}
+      <script type="module" src="{{ .RelPermalink }}"></script>
+    {{- else }}
+      {{- with . | minify | fingerprint }}
+        <script type="module" src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous"></script>
+      {{- end }}
+    {{- end }}
+  {{- end }}
+{{ end }}

@@ -1,0 +1,23 @@
+{{ define "main" }}
+  <article class="story">
+    {{ partial "title.html" (dict "title" .Title "crumb" .Parent) }}
+    <div class="papyrus">
+      {{ partial "frame.html" . }}
+      <p class="story-meta">
+        {{- with .Params.category }}{{ . }}, {{ end -}}
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2006" }}</time>,
+        {{ .ReadingTime }} min read
+      </p>
+      <div class="prose story-body">
+        {{ .Content }}
+      </div>
+      {{ partial "svg/winged-sun.html" (dict "class" "divider fin") }}
+      <p class="signature">{{ site.Params.siteTitle }}</p>
+    </div>
+    <nav class="flip" aria-label="More poems and stories">
+      {{- with .PrevInSection }}<a class="flip-prev" href="{{ .RelPermalink }}"><span>Previous</span> {{ .Title }}</a>{{ end }}
+      <a class="flip-all" href="{{ .Parent.RelPermalink }}">All {{ lower .Parent.Title }}</a>
+      {{- with .NextInSection }}<a class="flip-next" href="{{ .RelPermalink }}"><span>Next</span> {{ .Title }}</a>{{ end }}
+    </nav>
+  </article>
+{{ end }}

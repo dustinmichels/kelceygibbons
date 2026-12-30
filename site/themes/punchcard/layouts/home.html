@@ -1,0 +1,69 @@
+{{ define "main" }}
+  {{- $lines := slice site.Params.homeSlogan site.Params.siteTitle site.Params.siteSubtitle }}
+  {{- with site.Params.homeTag1 }}{{ $lines = $lines | append . }}{{ end }}
+  {{- with site.Params.homeTag2 }}{{ $lines = $lines | append . }}{{ end }}
+  {{- range site.Params.homeTicker }}{{ $lines = $lines | append . }}{{ end }}
+  {{- with site.GetPage "/writing" }}{{ range .Pages }}{{ $lines = $lines | append .Title }}{{ end }}{{ end }}
+
+  <section class="hero" aria-labelledby="slogan">
+    <div class="hero-stage" aria-hidden="true">
+      <canvas class="hero-canvas" data-lines="{{ $lines | jsonify }}" data-code="{{ hugo.Data.hollerith | jsonify }}"></canvas>
+      <div class="hero-still">
+        {{- range $i, $t := first 3 $lines }}
+          {{ partial "card.html" (dict "id" (printf "still-%d" $i) "text" $t "seq" (printf "KG%06d" (mul (add $i 1) 100))) }}
+        {{- end }}
+      </div>
+    </div>
+    <div class="hero-copy">
+      <h1 id="slogan" class="slogan">{{ site.Params.homeSlogan }}</h1>
+      <p class="hero-note">Every card here is punched in Hollerith code, the twelve-row language of the IBM keypunch, and spells a line from this site.</p>
+    </div>
+  </section>
+
+  <section class="desk">
+    <div class="desk-inner">
+      <figure class="mount">
+        {{- with resources.GetMatch site.Params.homeImg }}
+          {{- with .Resize "1200x webp q80" }}
+            <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Kelcey Gibbons speaking at a podium" />
+          {{- end }}
+        {{- end }}
+        <figcaption class="labels">
+          {{- with site.Params.homeTag1 }}<span class="dymo">{{ . }}</span>{{ end }}
+          {{- with site.Params.homeTag2 }}<span class="dymo dymo-red">{{ . }}</span>{{ end }}
+        </figcaption>
+      </figure>
+      <div class="desk-text">
+        <p class="intro">{{ site.Params.homeText }}</p>
+        <ul class="interests" aria-label="Interests">
+          {{- range site.Params.homeTicker }}<li>{{ . }}</li>{{ end }}
+        </ul>
+        <a class="pushbutton" href="{{ (site.GetPage "/about").RelPermalink }}"><span class="lamp" aria-hidden="true"></span>About my research</a>
+      </div>
+    </div>
+  </section>
+
+  {{- with site.GetPage "/writing" }}
+    <section class="bay" aria-labelledby="home-deck">
+      <div class="bay-inner">
+        <h2 id="home-deck" class="bay-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        {{ partial "deck.html" .Pages }}
+      </div>
+    </section>
+  {{- end }}
+{{ end }}
+
+{{ define "scripts" }}
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+  </script>
+  {{- with resources.Get "js/cards.js" }}
+    {{- if hugo.IsDevelopment }}
+      <script type="module" src="{{ .RelPermalink }}"></script>
+    {{- else }}
+      {{- with . | minify | fingerprint }}
+        <script type="module" src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous"></script>
+      {{- end }}
+    {{- end }}
+  {{- end }}
+{{ end }}

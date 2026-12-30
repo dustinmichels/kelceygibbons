@@ -1,0 +1,17 @@
+{{- /* Stories as a deck of punched cards; columns 73-80 carry the deck sequence number, as on a real program deck */}}
+<ol class="deck">
+  {{- range $i, $p := . }}
+    <li class="deck-item">
+      {{ partial "card.html" (dict "id" (printf "deck-%d" $i) "text" $p.Title "seq" (printf "KG%06d" (mul (add $i 1) 100))) }}
+      <div class="card-form">
+        <h3 class="card-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+        <p class="card-excerpt">{{ $p.Params.excerpt | default $p.Summary }}</p>
+        <dl class="card-fields">
+          {{- with $p.Params.category }}<div><dt>Written as</dt><dd>{{ . }}</dd></div>{{ end }}
+          <div><dt>Dated</dt><dd><time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "Jan 2006" }}</time></dd></div>
+          <div><dt>Length</dt><dd>{{ $p.ReadingTime }} min</dd></div>
+        </dl>
+      </div>
+    </li>
+  {{- end }}
+</ol>

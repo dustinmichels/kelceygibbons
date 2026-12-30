@@ -12,6 +12,7 @@
           {{- end }}
         </dl>
       </div>
+      {{ partial "box-no.html" . }}
       <span class="thumb-hole" aria-hidden="true"></span>
     </header>
 
@@ -25,7 +26,10 @@
           {{- end }}
         {{- end }}
       {{- end }}
-      <div class="prose">{{ .Content }}</div>
+      <div class="prose">
+        <h2 class="sheet-head">Biographical note</h2>
+        {{ .Content }}
+      </div>
     </div>
   </section>
 {{ end }}

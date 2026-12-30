@@ -22,6 +22,9 @@
             {{- with site.Params.homeTag1 }}{{ . }}{{ end }}
             {{- with site.Params.homeTag2 }}; {{ . }}{{ end }}.
           </p>
+          {{- with site.Params.homeTicker }}
+            <p class="tracings">{{ range $i, $s := . }}{{ add $i 1 }}. {{ $s }}. {{ end }}I. Title.</p>
+          {{- end }}
           <p class="card-links">
             <a href="{{ (site.GetPage "/about").RelPermalink }}">About my research</a>
             <a href="{{ (site.GetPage "/writing").RelPermalink }}">Read my poems &amp; stories</a>
@@ -29,6 +32,10 @@
         </div>
         <span class="hole" aria-hidden="true"></span>
       </article>
+      <div class="drawer-face" aria-hidden="true">
+        <span class="label-holder"><span class="label-card">{{ $last }}, {{ $first }}</span></span>
+        <span class="pull"></span>
+      </div>
     </div>
 
     {{- with resources.GetMatch site.Params.homeImg }}

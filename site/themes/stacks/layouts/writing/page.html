@@ -1,0 +1,32 @@
+{{ define "main" }}
+  {{- $n := 0 }}
+  {{- range $i, $p := .Parent.Pages }}{{ if eq $p $ }}{{ $n = add $i 1 }}{{ end }}{{ end }}
+  <article class="folio story">
+    <header class="page-head story-head">
+      <a class="crumb" href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a>
+      <h1 class="page-title">{{ .Title }}</h1>
+      {{- with .Params.excerpt }}<p class="deck">{{ . }}</p>{{ end }}
+    </header>
+    <div class="story-grid">
+      <aside class="label-card" aria-label="Catalogue entry">
+        <p class="label-no">Cat. {{ $n }}</p>
+        <p class="label-title"><cite>{{ .Title }}</cite></p>
+        <dl>
+          {{- with .Params.category }}<div><dt>Form</dt><dd>{{ . }}</dd></div>{{ end }}
+          <div><dt>Dated</dt><dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2006" }}</time></dd></div>
+          <div><dt>Length</dt><dd>{{ .ReadingTime }} min read</dd></div>
+          <div><dt>By</dt><dd>{{ site.Params.siteTitle }}</dd></div>
+        </dl>
+      </aside>
+      <div class="prose story-prose">
+        {{ .Content }}
+        <p class="signature">{{ site.Params.siteTitle }}</p>
+      </div>
+    </div>
+    <nav class="flip" aria-label="More poems and stories">
+      {{- with .PrevInSection }}<a class="flip-prev" href="{{ .RelPermalink }}"><span>Previous entry</span> {{ .Title }}</a>{{ end }}
+      <a class="flip-all" href="{{ .Parent.RelPermalink }}">All {{ lower .Parent.Title }}</a>
+      {{- with .NextInSection }}<a class="flip-next" href="{{ .RelPermalink }}"><span>Next entry</span> {{ .Title }}</a>{{ end }}
+    </nav>
+  </article>
+{{ end }}

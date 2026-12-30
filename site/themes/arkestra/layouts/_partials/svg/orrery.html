@@ -1,0 +1,18 @@
+{{- /* Small orrery for the interests list: one planet per item, colors matched to the list markers */ -}}
+{{- $n := len . }}
+<svg class="orrery" viewBox="-200 -200 400 400" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="currentColor">
+    {{- range $i := seq 0 23 }}
+      <line y1="-24" y2="{{ if eq (mod $i 2) 0 }}-44{{ else }}-36{{ end }}" transform="rotate({{ mul $i 15 }})" stroke-width="1.2" stroke-linecap="round" />
+    {{- end }}
+    <circle r="18" fill="url(#sunlight)" stroke-width="2" />
+    {{- range $i, $_ := . }}
+      {{- $r := add 70 (mul $i 38) }}
+      <circle r="{{ $r }}" stroke-width="{{ if eq (mod $i 2) 0 }}1.2{{ else }}0.8{{ end }}" {{ if eq (mod $i 2) 1 }}stroke-dasharray="2 6" stroke-linecap="round"{{ end }} />
+      <g class="planet p{{ $i }}" transform="rotate({{ add 35 (mul $i 97) }})">
+        <circle cy="-{{ $r }}" r="{{ sub 13 (mul $i 1) }}" stroke="var(--night)" stroke-width="3" />
+        <circle cy="-{{ $r }}" r="{{ add 19 (mul $i 0) }}" stroke-width="0.8" />
+      </g>
+    {{- end }}
+  </g>
+</svg>

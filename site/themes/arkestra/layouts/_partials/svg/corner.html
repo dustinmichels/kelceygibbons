@@ -1,0 +1,14 @@
+{{- /* Corner seal for the papyrus frame; placed four times and rotated in CSS */ -}}
+<svg class="corner {{ .class }}" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+  <g filter="url(#wobble)" fill="none" stroke="currentColor" stroke-linecap="round">
+    <path d="M0 6 H96 M6 0 V96 M0 12 H70 M12 0 V70" stroke-width="1.5" />
+    <path d="M12 78 A66 66 0 0 1 78 12" stroke-width="1.5" />
+    <path d="M12 62 A50 50 0 0 1 62 12" stroke-width="1" stroke-dasharray="1 4" />
+    <path d="M12 50 A38 38 0 0 1 50 12" stroke-width="1.5" />
+    {{- range $a := slice 0 15 30 45 60 75 90 }}
+      <path d="M24 24 L66 24" transform="rotate({{ $a }} 24 24)" stroke-width="1" />
+    {{- end }}
+  </g>
+  <circle cx="24" cy="24" r="11" fill="var(--verm)" stroke="currentColor" stroke-width="1.8" />
+  <circle cx="24" cy="24" r="4" fill="var(--turq)" />
+</svg>

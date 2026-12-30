@@ -21,6 +21,7 @@ for dir in site/themes/*/; do
     '. + [{id: $id, name: $name, description: $description}]' <<<"$list")
 done
 
-echo "$list" >"$out/themes.json"
+# Blue Note leads (and is the default view); the rest stay alphabetical. sort_by is stable.
+jq 'sort_by(.id != "bluenote")' <<<"$list" >"$out/themes.json"
 cp gallery/index.html "$out/index.html"
 echo "Built $(jq length <<<"$list") themes into gallery/dist"

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+  <head>
+    {{ partial "head.html" . }}
+  </head>
+  {{- /* home sits in the machine room; lists in the card bay; everything else comes off the printer */}}
+  {{- $room := "printer" }}
+  {{- if .IsHome }}{{ $room = "home" }}
+  {{- else if not .IsPage }}{{ $room = "bay" }}
+  {{- end }}
+  <body class="room-{{ $room }}">
+    <a class="skip" href="#main">Skip to content</a>
+    {{ partial "header.html" . }}
+    <main id="main">
+      {{ block "main" . }}{{ end }}
+    </main>
+    {{ partial "footer.html" . }}
+    {{ block "scripts" . }}{{ end }}
+  </body>
+</html>

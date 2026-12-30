@@ -1,0 +1,7 @@
+{{- /* Box number = this page's drawer position in the main menu */}}
+{{- $page := . }}
+{{- range $i, $m := site.Menus.main }}
+  {{- if $page.IsMenuCurrent "main" $m }}
+    <p class="box-no" aria-hidden="true"><span>Box</span>{{ add $i 1 }}</p>
+  {{- end }}
+{{- end }}
